@@ -4,7 +4,7 @@ Copy this file for each independent test. Keep baseline results immutable; creat
 
 ## Identification
 - Run ID / date (time zone):
-- Hardware profile ID / revision:
+- Hardware profile ID / immutable revision link:
 - Benchmark ID / script commit:
 - Operator-observed, community-submitted or independently reproduced:
 - Raw evidence availability / sanitization status:
