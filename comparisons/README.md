@@ -6,11 +6,13 @@
 |---|---|---|---|
 | Tesla P40 | Ryzen 7 5700X | Ryzen 7 5800X | Does CPU-assisted inference, prompt processing or latency improve while GPU and model stay constant? |
 | RTX 3070 | Ryzen 7 5800X | Ryzen 9 5900XT | Does additional CPU capacity improve preprocessing, concurrent tasks and orchestration? |
-| RTX 3060 | Current MINISFORUM platform | ORICO 2 TB clone prepared Dec 5; boot migration pending | Does storage affect load time rather than steady-state decode? |
+| RTX 3060 | Current MINISFORUM platform | ORICO 2 TB clone installed Dec 5; boot validated | Does storage affect load time rather than steady-state decode? |
 | Tesla V100 SXM2 | Not deployed | New converted accelerator platform | What is achievable after safety and compatibility qualification? |
 
-No upgrade is represented as completed. Preserve pre-change evidence; compare matched runs. GPU-bound decode may show little improvement despite a faster CPU. The answer may differ by workload.
+RTX 3060 storage migration is completed; storage-only A/B measurement remains pending. CPU upgrades are not represented as completed. Preserve pre-change evidence; compare matched runs. GPU-bound decode may show little improvement despite a faster CPU. The answer may differ by workload.
 
 **Was the upgrade worth it? Did it make a difference? We shall find out.**
 
 Use the [hardware change A/B template](../methodology/hardware-change-template.md) and [benchmark run template](../methodology/benchmark-run-template.md).
+
+[Matched-workload RTX 3060 vs P40 throughput report](../results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-05/README.md) is not a storage-only A/B.

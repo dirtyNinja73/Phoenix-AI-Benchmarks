@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-05",
+  "protocol": "BENCH-001",
+  "operator_run_id": "BENCH-002-rtx3060-20261205-163256",
+  "provenance": "operator-observed summary; raw evidence not distributed",
+  "measured_runs": 5,
+  "generation_tps": {
+    "mean": 27.007,
+    "median": 27.068,
+    "min": 26.779,
+    "max": 27.149,
+    "stdev": 0.143
+  },
+  "prefill_tps": {
+    "mean": 134.572,
+    "median": 134.435,
+    "min": 127.686,
+    "max": 138.956,
+    "stdev": 4.508
+  },
+  "generation_seconds": {
+    "mean": 18.921,
+    "median": 18.878,
+    "min": 18.822,
+    "max": 19.082,
+    "stdev": 0.1
+  },
+  "wall_seconds": {
+    "mean": 19.428,
+    "median": 19.411,
+    "min": 19.315,
+    "max": 19.588,
+    "stdev": 0.104
+  },
+  "peak_vram_mib": 10759,
+  "peak_temperature_c": 52,
+  "peak_power_w": 71.26,
+  "runs": [
+    {
+      "run": 1,
+      "prompt_tokens": 68,
+      "generated_tokens": 512,
+      "cached_tokens": 0,
+      "finish_reason": "length",
+      "generation_tps": 27.071234164851102,
+      "prefill_tps": 138.9564371569513,
+      "generation_seconds": 18.876125,
+      "wall_seconds": 19.365763,
+      "peak_vram_mib": 10759,
+      "peak_temperature_c": 44,
+      "peak_power_w": 68.27
+    },
+    {
+      "run": 2,
+      "prompt_tokens": 68,
+      "generated_tokens": 512,
+      "cached_tokens": 0,
+      "finish_reason": "length",
+      "generation_tps": 27.148665454486725,
+      "prefill_tps": 138.25409476098307,
+      "generation_seconds": 18.822288,
+      "wall_seconds": 19.314594,
+      "peak_vram_mib": 10759,
+      "peak_temperature_c": 46,
+      "peak_power_w": 69.03
+    },
+    {
+      "run": 3,
+      "prompt_tokens": 68,
+      "generated_tokens": 512,
+      "cached_tokens": 0,
+      "finish_reason": "length",
+      "generation_tps": 27.06818550087082,
+      "prefill_tps": 127.68610249438555,
+      "generation_seconds": 18.878251,
+      "wall_seconds": 19.411077,
+      "peak_vram_mib": 10759,
+      "peak_temperature_c": 48,
+      "peak_power_w": 68.99
+    },
+    {
+      "run": 4,
+      "prompt_tokens": 68,
+      "generated_tokens": 512,
+      "cached_tokens": 0,
+      "finish_reason": "length",
+      "generation_tps": 26.967991843528228,
+      "prefill_tps": 133.52838951016682,
+      "generation_seconds": 18.948389,
+      "wall_seconds": 19.457922,
+      "peak_vram_mib": 10759,
+      "peak_temperature_c": 50,
+      "peak_power_w": 71.26
+    },
+    {
+      "run": 5,
+      "prompt_tokens": 68,
+      "generated_tokens": 512,
+      "cached_tokens": 0,
+      "finish_reason": "length",
+      "generation_tps": 26.778744007731984,
+      "prefill_tps": 134.43517456802815,
+      "generation_seconds": 19.082299,
+      "wall_seconds": 19.588363,
+      "peak_vram_mib": 10759,
+      "peak_temperature_c": 52,
+      "peak_power_w": 70.97
+    }
+  ]
+}
