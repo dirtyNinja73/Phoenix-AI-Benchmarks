@@ -11,3 +11,8 @@ Record an immutable run identifier, date, hardware profile, model source and qua
 - **Provenance:** distinguish maintainer-observed, community-submitted and independently reproduced results.
 
 Publish sanitized raw evidence when available, or explicitly identify summary-only evidence. Never manufacture missing measurements. Preserve failed tests and changes to evaluation rules.
+
+## Reusable records
+
+- [Benchmark run template](benchmark-run-template.md)
+- [Hardware change A/B template](hardware-change-template.md)
