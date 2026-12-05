@@ -27,7 +27,7 @@ def main():
         ("lookup_device","Retrieve registered asset inventory",{"hostname":"asset-lab-a"},"Retrieve the registered inventory record for asset-lab-a."),
         ("search_documentation","Search operational procedures",{"query":"mesh endpoint recovery"},"Search operational documentation using the exact phrase 'mesh endpoint recovery'."),
         ("get_mesh_peer","Retrieve mesh connectivity and endpoint",{"hostname":"gpu-lab-a"},"Check mesh connectivity and endpoint for gpu-lab-a."),
-        ("get_network_device","Retrieve current LAN discovery status",{"ip_address":"test-device"},"Check LAN discovery status for the synthetic identifier test-device."),
+        ("get_network_device","Retrieve current LAN discovery status",{"ip_address":"127.0.0.42"},"Check LAN discovery status for the synthetic loopback address 127.0.0.42."),
         ("get_model_status","Retrieve inference availability",{"model":"sample-model"},"Check inference availability for model sample-model.")
     ]
     tools=[{"type":"function","function":{"name":n,"description":d,"parameters":{"type":"object","properties":{k:{"type":"string","description":k} for k in v},"required":list(v),"additionalProperties":False}}} for n,d,v,_ in specs]
