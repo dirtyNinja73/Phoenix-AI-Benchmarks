@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-04",
+  "provenance": "operator-observed summary; raw evidence not distributed",
+  "throughput": {
+    "measured_runs": 5,
+    "prompt_tok_s": 243.474,
+    "generation_tok_s": 41.734,
+    "wall_seconds": 12.529
+  },
+  "structured_output": {
+    "unconstrained_semantic": "5/5",
+    "unconstrained_strict_json": "0/5",
+    "json_mode": "5/5"
+  },
+  "retrieval": {
+    "requests_passed": 75,
+    "requests_total": 75,
+    "markers_passed": 225,
+    "markers_total": 225,
+    "max_input_tokens": 130034,
+    "near_limit_decode_tok_s": 25.394
+  },
+  "tool_calling": {
+    "a_passed": 8,
+    "a_total": 8,
+    "b_passed": 30,
+    "b_total": 30,
+    "tool_selection_passed": 24,
+    "tool_selection_total": 24,
+    "direct_answers_passed": 6,
+    "direct_answers_total": 6,
+    "b_mean_decode_tok_s": 41.279
+  },
+  "partial_telemetry": {
+    "duration_seconds": 2896.464,
+    "gpu_samples": 2886,
+    "high_utilization_samples": 2840,
+    "high_utilization_mean_w": 162.484,
+    "max_sampled_w": 173.31,
+    "max_sampled_c": 57,
+    "max_sampled_vram_mib": 21297,
+    "full_run": false
+  }
+}
