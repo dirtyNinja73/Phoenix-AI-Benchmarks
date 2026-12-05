@@ -1,5 +1,9 @@
 # RTX 3070 8 GB — deployed baseline
 
+![Crash-n-burn — The Ampere Experiment — AI-generated concept illustration](../../assets/rtx-3070-concept.jpg)
+
+*Original AI-generated editorial artwork; illustrative only, not a photograph of the actual rig or evidence of its physical configuration.*
+
 Profile AMPERE3070-5800X-BASE; dated November 25 operator inventory, before planned CPU migration.
 
 | Component | Recorded configuration |
@@ -20,6 +24,12 @@ Profile AMPERE3070-5800X-BASE; dated November 25 operator inventory, before plan
 | Storage | Samsung 960 EVO 1 TB NVMe, firmware 2B7QCXE7 (Dec 5) |
 | PSU | PCCOOLER KN750 750 W ATX 3.1, operator-reported |
 | Cooling | Minorsonic 360 mm AIO, operator-reported |
+
+## Verified memory layout
+
+![Logical diagram of four populated DDR4 DIMM slots](../../assets/asus-b550-dimm-layout.svg)
+
+*Based on December 5 SMBIOS inventory. Logical schematic, not a physical motherboard map.*
 
 ## Rig photos
 
