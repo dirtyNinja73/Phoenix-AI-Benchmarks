@@ -16,13 +16,13 @@ Reproducible local AI research on consumer, legacy enterprise and repurposed har
 
 ## Research fleet
 
-| Platform | Research focus | Publication status |
-|---|---|---|
-| NVIDIA Tesla P40 | Pascal compatibility and long-context inference | [Initial report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md) |
-| NVIDIA Tesla V100 SXM2 | Hybrid inference and repurposed accelerator deployment | Planned |
-| NVIDIA RTX 3060 12 GB | Throughput and speculative decoding | Planned publication |
-| NVIDIA RTX 3070 8 GB | Smaller models and orchestration | Planned publication |
-| AMD BC-250 | Experimental repurposed hardware | Planned |
+| Platform | CPU / RAM | Research focus | Publication status |
+|---|---|---|---|
+| [NVIDIA Tesla P40](hardware/nvidia/tesla-p40/README.md) | Ryzen 7 5700X / 64 GB DDR4 | Pascal compatibility and long-context inference | [Initial report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md) |
+| [NVIDIA Tesla V100 SXM2](hardware/nvidia/tesla-v100-sxm2/README.md) | Xeon W-2225 / capacity pending | Hybrid inference and repurposed accelerator deployment | Planned |
+| [NVIDIA RTX 3060 12 GB](hardware/nvidia/rtx-3060-12gb/README.md) | Ryzen 7 7745HX / 64 GB DDR5 | Throughput and speculative decoding | Planned publication |
+| [NVIDIA RTX 3070 8 GB](hardware/nvidia/rtx-3070-8gb/README.md) | Ryzen 7 5800X / 64 GB DDR4 | Smaller models and orchestration | Planned publication |
+| [AMD BC-250](hardware/amd/bc-250/README.md) | Integrated platform / shared GDDR6 | Experimental repurposed hardware | AI inference planned |
 
 See [methodology](methodology/README.md), [hardware profiles](hardware/README.md), [benchmark catalog](benchmarks/README.md), [results](results/README.md) and [contribution guide](CONTRIBUTING.md).
 
@@ -44,3 +44,13 @@ Original repository code and content are licensed under the repository's [MIT Li
 - 38/38 native tool-selection and direct-answer requests across repeated tests
 
 [Read the report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md). Summary-only evidence; no independent reproduction, live tool execution or production qualification claimed.
+
+## The Phoenix Lore
+
+Our AI rigs follow a naming convention inspired by the 1995 film *Hackers*. Our Tesla P40, however, earned a completely unrelated nickname: **Joel**. A conversation about NVIDIA's Pascal architecture wandered into Pedro Pascal's portrayal of Joel Miller in *The Last of Us*. Older hardware, resourcefulness, resilience and an apparent refusal to retire made the analogy irresistible. Joel is not part of the Hackers naming convention. Different universe. Same survival instinct. In our Phoenix timeline, Joel gets an alternate ending.
+
+**Pascal architecture. Pascal attitude. Phoenix resurrection.** An unofficial cultural reference, with no franchise affiliation.
+
+## Was the upgrade worth it?
+
+We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's 5800X to the planned 5900XT. Did it make a difference? We shall find out. See [upgrade experiments](comparisons/README.md), [benchmark run template](methodology/benchmark-run-template.md) and [hardware change template](methodology/hardware-change-template.md). No upgrade results yet.
