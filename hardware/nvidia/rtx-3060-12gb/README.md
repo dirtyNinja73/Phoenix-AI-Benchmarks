@@ -23,7 +23,7 @@ Profile AMPERE3060-BASE-20261204; last-known operator records, reconciled from d
 | Case make/model | FOIFKIN F100 (owner-reported; physical confirmation pending) |
 | PSU | Pending physical inspection |
 | Cooling | Thermalright Aqua Elite 240 ARGB V4 |
-| Storage | Crucial P3 Plus CT1000P3PSSD8 1 TB; ORICO 2 TB PCIe 4.0 clone prepared (owner Dec 5), boot migration pending |
+| Storage | Crucial P3 Plus CT1000P3PSSD8 1 TB; ORICO 2 TB NVMe; installed, expanded and reboot-validated Dec 5 |
 
 ## Rig photos
 
@@ -37,6 +37,8 @@ Speculative decoding, inference throughput and general-purpose agent workload ex
 
 - October 28 / November 9: 48 GB mixed DDR5 (16 GB SK hynix + 32 GB Micron), configured 5200 MT/s; superseded by November 25–26 record of 64 GB (2 × 32 GB Micron).
 - November 25–26: AMPERE3060-BASE-20261204 profile hardware recorded; software versions are last-known, not Dec 5 live readings.
-- December 5: 2 TB clone prepared, not yet installed or boot-validated. Keep prior 1 TB configuration as the baseline.
+- December 5: 2 TB clone installed and expanded, 8 GiB swapfile; reboot qualification passed. Preserve previous fixed revision.
+
+See [current revision](revisions/AMPERE3060-2TB-20261205.md) and [throughput report](../../../results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-05/README.md).
 
 See [revision record](revisions/AMPERE3060-BASE-20261204.md).
