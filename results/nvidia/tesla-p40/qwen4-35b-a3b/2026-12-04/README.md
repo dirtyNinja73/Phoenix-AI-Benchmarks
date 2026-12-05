@@ -6,7 +6,7 @@ A nominal 24 GB Pascal accelerator ran the supplied Qwen4-35B-A3B UD-Q3_K_XL GGU
 
 ## Configuration
 
-See [hardware profile](../../../../../hardware/nvidia/tesla-p40/README.md) and [configuration](configuration.json). The server reported 56,376,690,560 parameters and 30,869,995,008 model bytes; the filename uses 35B-A3B. These reported values are not independent architecture verification. Both local split hashes are recorded; publisher authenticity was not verified.
+See [fixed hardware revision P40-5700X-20261204](../../../../../hardware/nvidia/tesla-p40/revisions/P40-5700X-20261204.md) (and [current platform profile](../../../../../hardware/nvidia/tesla-p40/README.md)) and [configuration](configuration.json). The server reported 56,376,690,560 parameters and 30,869,995,008 model bytes; the filename uses 35B-A3B. These reported values are not independent architecture verification. Both local split hashes are recorded; publisher authenticity was not verified.
 
 ## Results
 
