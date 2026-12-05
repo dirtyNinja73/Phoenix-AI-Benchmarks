@@ -1,5 +1,9 @@
 # RTX 3060 12 GB — deployed baseline
 
+![Crash-override — The Compact Contender — AI-generated concept illustration](../../assets/rtx-3060-concept.jpg)
+
+*Original AI-generated editorial artwork; illustrative only, not a photograph of the actual rig or evidence of its physical configuration.*
+
 Profile AMPERE3060-BASE-20261204; last-known operator records, reconciled from dated November 25–26 operator inventory; fresh hardware inventory pending.
 
 | Component | Recorded configuration |
