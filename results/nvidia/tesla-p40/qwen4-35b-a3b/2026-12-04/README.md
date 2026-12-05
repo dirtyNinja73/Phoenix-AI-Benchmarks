@@ -43,7 +43,7 @@ Earlier P40 short-prompt tests reported Qwen3 30B Q4 61.42 tok/s, Qwen3-Coder 30
 
 ## Reproduction and limitations
 
-[Reconstructed throughput script](../../../../../benchmarks/throughput/bench_001.py) follows the documented prompt and settings. [Synthetic tool selection script](../../../../../benchmarks/tool-calling/bench_004b.py) is a public-safe adaptation using fictional hostnames and a documentation-range IP; it is not the original run script. Neither public script has yet been independently rerun on hardware. Original private raw responses and telemetry are not distributed; summary-only provenance is explicit. Exact historical retrieval generator and complete raw evidence are not available in this release. Do not infer general reasoning ability, production agent safety or energy efficiency from the tests.
+[Reconstructed throughput script](../../../../../benchmarks/throughput/bench_001.py) follows the documented prompt and settings. [Synthetic tool selection script](../../../../../benchmarks/tool-calling/bench_004b.py) is a public-safe adaptation using fictional hostnames and a synthetic loopback address; it is not the original run script. Neither public script has yet been independently rerun on hardware. Original private raw responses and telemetry are not distributed; summary-only provenance is explicit. Exact historical retrieval generator and complete raw evidence are not available in this release. Do not infer general reasoning ability, production agent safety or energy efficiency from the tests.
 
 ## Lessons
 
