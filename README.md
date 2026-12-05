@@ -16,13 +16,13 @@ Reproducible local AI research on consumer, legacy enterprise and repurposed har
 
 ## Research fleet
 
-| Platform | Research focus | Publication status |
-|---|---|---|
-| [NVIDIA Tesla P40](hardware/nvidia/tesla-p40/README.md) | Pascal compatibility and long-context inference | [Initial report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md) |
-| [NVIDIA Tesla V100 SXM2](hardware/nvidia/tesla-v100-sxm2/README.md) | Hybrid inference and repurposed accelerator deployment | Planned |
-| [NVIDIA RTX 3060 12 GB](hardware/nvidia/rtx-3060-12gb/README.md) | Throughput and speculative decoding | Planned publication |
-| [NVIDIA RTX 3070 8 GB](hardware/nvidia/rtx-3070-8gb/README.md) | Smaller models and orchestration | Planned publication |
-| AMD BC-250 | Experimental repurposed hardware | Planned |
+| Platform | CPU / RAM | Research focus | Publication status |
+|---|---|---|---|
+| [NVIDIA Tesla P40](hardware/nvidia/tesla-p40/README.md) | Ryzen 7 5700X / 64 GB DDR4 | Pascal compatibility and long-context inference | [Initial report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md) |
+| [NVIDIA Tesla V100 SXM2](hardware/nvidia/tesla-v100-sxm2/README.md) | Xeon W-2225 / capacity pending | Hybrid inference and repurposed accelerator deployment | Planned |
+| [NVIDIA RTX 3060 12 GB](hardware/nvidia/rtx-3060-12gb/README.md) | Ryzen 7 7745HX / 64 GB DDR5 | Throughput and speculative decoding | Planned publication |
+| [NVIDIA RTX 3070 8 GB](hardware/nvidia/rtx-3070-8gb/README.md) | Ryzen 7 5800X / 64 GB DDR4 | Smaller models and orchestration | Planned publication |
+| [AMD BC-250](hardware/amd/bc-250/README.md) | Integrated platform / shared GDDR6 | Experimental repurposed hardware | AI inference planned |
 
 See [methodology](methodology/README.md), [hardware profiles](hardware/README.md), [benchmark catalog](benchmarks/README.md), [results](results/README.md) and [contribution guide](CONTRIBUTING.md).
 
