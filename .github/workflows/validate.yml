@@ -16,3 +16,6 @@ jobs:
           persist-credentials: false
       - name: Validate publication guardrails
         run: python3 scripts/validate_publication.py
+
+      - name: Check Python syntax
+        run: python3 -m compileall -q scripts benchmarks
