@@ -1,5 +1,9 @@
 # Tesla P40 — Pascal: A Second Life
 
+![Joel — Pascal: A Second Life — AI-generated concept illustration](../../assets/tesla-p40-concept.jpg)
+
+*Original AI-generated editorial artwork; illustrative only, not a photograph of the actual rig or evidence of its physical configuration.*
+
 Baseline profile P40-5700X-20261204; operator-reported, prior to planned CPU changes.
 
 | Component | Observed configuration |
@@ -24,6 +28,12 @@ Baseline profile P40-5700X-20261204; operator-reported, prior to planned CPU cha
 | Storage | ORICO 2 TB PCIe 4.0 NVMe clone from Samsung 960 EVO 1 TB; exact destination SKU pending |
 
 See [test report](../../../results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md). Hardware identifiers, network configuration and unrelated services deliberately omitted. The reported CUDA compatibility version is not proof of the container toolkit version.
+
+## Verified memory layout
+
+![Logical diagram of four populated DDR4 DIMM slots](../../assets/asus-b550-dimm-layout.svg)
+
+*Based on December 5 SMBIOS inventory. Logical schematic, not a physical motherboard map.*
 
 ## Rig photos
 
