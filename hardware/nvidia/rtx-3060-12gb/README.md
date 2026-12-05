@@ -1,23 +1,25 @@
 # RTX 3060 12 GB — deployed baseline
 
-Profile AMPERE3060-BASE-20261204; last-known operator records, fresh hardware inventory pending.
+Profile AMPERE3060-BASE-20261204; last-known operator records, reconciled from dated November 25–26 operator inventory; fresh hardware inventory pending.
 
 | Component | Recorded configuration |
 |---|---|
-| GPU | NVIDIA GeForce RTX 3060, 12 GB; board vendor unverified |
-| Motherboard | MINISFORUM BD775i SE |
-| CPU | Integrated platform CPU; exact SKU pending live confirmation |
-| RAM brand / model | Pending confirmation |
+| GPU | PNY NVIDIA GeForce RTX 3060, 12 GB |
+| Motherboard | MINISFORUM BD775i SE; SMBIOS board DRFXL rev 1.0 |
+| BIOS | 1.15 (2026-01-05), historical October 28 reading; recheck |
+| CPU | AMD Ryzen 7 7745HX, 8 cores / 16 threads (operator inventory; reconcile printed board designation) |
+| RAM brand / model | Micron MTC16C2085S1SC56BD1 |
 | RAM type | DDR5 SO-DIMM |
-| RAM module size / count | Pending confirmation |
-| RAM rated / configured speed | Pending confirmation |
+| RAM module size / count | 2 × 32 GB |
+| RAM rated / configured speed | 5600 / 5200 MT/s (reported) |
 | Total RAM | 64 GB |
-| OS | Debian 13 |
+| OS | Debian 13.8; kernel 6.12.113+deb13-amd64 (November 25–26) |
 | NVIDIA driver | 590.48.01 (last recorded) |
 | CUDA compatibility | 13.1 (last recorded) |
-| Case make/model | Pending confirmation |
-| Cooling | Aqua Elite 240, last recorded; exact manufacturer/model pending |
-| Storage | 1 TB NVMe last recorded; 2 TB upgrade planned, installation unverified |
+| Case make/model | FOIFKIN F100 (owner-reported; physical confirmation pending) |
+| PSU | Pending physical inspection |
+| Cooling | Thermalright Aqua Elite 240 ARGB V4 |
+| Storage | Crucial P3 Plus CT1000P3PSSD8 1 TB; ORICO 2 TB PCIe 4.0 clone prepared (owner Dec 5), boot migration pending |
 
 ## Rig photos
 
@@ -26,3 +28,11 @@ Profile AMPERE3060-BASE-20261204; last-known operator records, fresh hardware in
 ## Research focus
 
 Speculative decoding, inference throughput and general-purpose agent workload experiments. Historical results require separate evidence review. No CPU upgrade is currently asserted.
+
+## Revision history
+
+- October 28 / November 9: 48 GB mixed DDR5 (16 GB SK hynix + 32 GB Micron), configured 5200 MT/s; superseded by November 25–26 record of 64 GB (2 × 32 GB Micron).
+- November 25–26: AMPERE3060-BASE-20261204 profile hardware recorded; software versions are last-known, not Dec 5 live readings.
+- December 5: 2 TB clone prepared, not yet installed or boot-validated. Keep prior 1 TB configuration as the baseline.
+
+See [revision record](revisions/AMPERE3060-BASE-20261204.md).
