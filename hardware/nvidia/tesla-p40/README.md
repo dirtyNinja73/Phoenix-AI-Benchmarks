@@ -41,7 +41,7 @@ See [test report](../../../results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/REA
 
 ## Upcoming upgrade
 
-Ryzen 7 5800X is planned after the RTX 3070 CPU migration succeeds. Retain this 5700X baseline and test matched workloads. No installation or performance gain is asserted.
+Owner-confirmed target: Ryzen 7 5800X, transferred after successful RTX 3070 migration to Ryzen 9 5900XT. Retain the 5700X baseline and finish pending original-CPU long-input qualification before the swap. Test matched workloads, including prompt processing and decode; CPU benefit is not assumed. No installation or performance gain is asserted. See [upgrade comparison plan](../../../comparisons/README.md).
 
 ## Revision history
 
