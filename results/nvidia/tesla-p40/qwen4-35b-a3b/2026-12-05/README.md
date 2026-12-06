@@ -38,3 +38,9 @@ One warm-up excluded, five sequential nonstreaming OpenAI-compatible requests pe
 - Next: matched context and weights if supported, cold/warm cache separation, structured output, tools, long context, verified drafting A/B and sustained telemetry.
 
 Evidence is a summary of operator-provided console output; raw responses and telemetry are not published in this report. No independent reproduction claimed.
+
+## Artifact and effective configuration provenance
+
+- llama.cpp: Unsloth Qwen4-35B-A3B-UD-Q3_K_XL, split GGUF files `Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf` (19,360,743,520 bytes) and `Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf` (11,520,258,240 bytes); reported model alias `phoenix-qwen4-q3-128k`, context 131072, one slot, eight threads. Exact SHA-256 digests, upstream immutable revision, container image digest, offload layer count, batch/ubatch and KV precision for this run are unavailable in the published evidence.
+- Strata: `Qwen4-35B-A3B-Compact.strata` and `Qwen4-35B-A3B-PLE-Q4.gguf`, catalog family `qwen4-35b-a3b`. Effective engine startup used `--serve --model [Compact.strata] --ple-gguf [PLE-Q4.gguf] --max-ctx 8192 --kv int8`. Plan selected Tesla P40 only, vision off, parallel 1, effort off, loop off, Q4 PLE, tuning skipped, local access. Later optimized startup logged 100% experts resident in VRAM and 10.7 GiB PLE locked in RAM. Exact artifact SHA-256, upstream revision, batch/ubatch and complete effective engine argument list for the original comparison are unavailable.
+- No assertion of identical weights or quantization across engines. These missing fields prevent exact reproduction; the results are observational qualification evidence. The later MTP A/B runtime verification is documented in [BENCH-005K-A closure](mtp-context-runtime-closure.md).
