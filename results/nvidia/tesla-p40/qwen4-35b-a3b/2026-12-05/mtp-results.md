@@ -1,6 +1,6 @@
 # BENCH-005I — Tesla P40 MTP A/B/A qualification
 
-Observed December 5, 2026. Strata 0.2.28, CUDA engine 0.1.75.1, Qwen4-35B-A3B Compact, 8192 context, PLE Q4, one Tesla P40, parallel 1, vision/effort off. Temperature 0, seed 42, three fixed prompts (technical documentation, Python generation, creative writing), five repeats each per phase, 512 output tokens each; separate warmup per phase. A1 and A2 disabled MTP/drafting, B forced MTP. 45/45 measured requests reached token cap with visible content; 23,040 generated tokens. All phases completed, exit 0, original inference service restored.
+Observed December 5, 2026. Strata 0.2.28, CUDA engine 0.1.75 (fourth version component: 1), Qwen4-35B-A3B Compact, 8192 context, PLE Q4, one Tesla P40, parallel 1, vision/effort off. Temperature 0, seed 42, three fixed prompts (technical documentation, Python generation, creative writing), five repeats each per phase, 512 output tokens each; separate warmup per phase. A1 and A2 disabled MTP/drafting, B forced MTP. 45/45 measured requests reached token cap with visible content; 23,040 generated tokens. All phases completed, exit 0, original inference service restored.
 
 | Workload | A1 wall tok/s | B wall tok/s | A2 wall tok/s | Change vs mean controls | Draft accepted/proposed |
 |---|---:|---:|---:|---:|---:|
