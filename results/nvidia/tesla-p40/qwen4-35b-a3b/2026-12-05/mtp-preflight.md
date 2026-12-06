@@ -1,0 +1,3 @@
+# BENCH-005I — MTP capability preflight
+
+2026-12-05. Strata terminal 0.2.28 build 0.1.75.0, single Tesla P40 SM 6.1. Installed CLI help confirms --mtp on|off|auto and --drafting auto|mtp|dflash2|dfly|off. Original forced-on plan rejected --drafting on as invalid syntax; this is a CLI error, not a hardware failure. Corrected candidate: --mtp on --drafting mtp. Disabled plan accepted, no runtime changes. Model inventory contained Compact, PLE and vision files; MTP sidecar not independently identified. Planner generic drafting line is not proof of enabled runtime. Existing service healthy. Next: corrected plan, then isolated same-model 8K A/B with actual draft counters and output validation. No MTP speed or compatibility claim yet.
