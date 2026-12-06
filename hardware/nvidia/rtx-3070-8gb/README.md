@@ -37,7 +37,7 @@ Profile AMPERE3070-5800X-BASE; dated November 25 operator inventory, before plan
 
 ## Upcoming upgrade
 
-Ryzen 9 5900XT delivered; installation not yet verified. Compare matched workloads before and after installation. CPU-heavy processing may benefit; effect on GPU-bound decode is unknown.
+Owner-confirmed target: Ryzen 9 5900XT (16 cores / 32 threads), delivered but installation not yet verified. This rig receives the new CPU first; after validation its released Ryzen 7 5800X transfers to the Tesla P40 platform. Additional cores are a stronger potential fit for CPU-heavy preprocessing, concurrent services and orchestration; effect on GPU-bound decode is unknown. Compare matched workloads before and after installation. See [upgrade comparison plan](../../../comparisons/README.md).
 
 See [revision record](revisions/AMPERE3070-5800X-BASE.md). No 5900XT installation or storage migration confirmed.
 
