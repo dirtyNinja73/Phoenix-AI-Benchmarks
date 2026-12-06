@@ -1,7 +1,7 @@
 # Tesla P40 — Qwen4 Strata qualification and throughput (2026-12-05)
 
 ## Scope
-Single Tesla P40 (Pascal SM 6.1; 23,040 MiB reported), Ryzen 7 5700X, 64 GB DDR4-2400, Debian 13, NVIDIA 580.178.04. Secondary Quadro K620 excluded. Strata terminal 0.2.28/build 0.1.75.0, signed q4-lite CUDA 12 engine 0.1.75.1. llama.cpp server fingerprint b12977-1579b0254. Compact native representation, Q4 PLE, int8 KV, vision/loop off, parallel 1. MTP/drafting off requested, planner still displayed MTP on; actual drafting status not independently established.
+Single Tesla P40 (Pascal SM 6.1; 23,040 MiB reported), Ryzen 7 5700X, 64 GB DDR4-2400, Debian 13, NVIDIA 580.178.04. Secondary Quadro K620 excluded. Strata terminal 0.2.28/build 0.1.75 (fourth version component: 0), signed q4-lite CUDA 12 engine 0.1.75 (fourth version component: 1). llama.cpp server fingerprint b12977-1579b0254. Compact native representation, Q4 PLE, int8 KV, vision/loop off, parallel 1. MTP/drafting off requested, planner still displayed MTP on; actual drafting status not independently established.
 
 ## Results
 | Metric | llama.cpp Q3_K_XL 128K | Strata Compact 8K |
