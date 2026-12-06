@@ -1,9 +1,13 @@
 # BENCH-005K-B — Long-input qualification preflight
 
-Observed December 5, 2026 ET. Status: preparation and fixture discovery complete; execution/results not yet observed.
+Observed December 5, 2026 ET. Status: preparation and fixture discovery complete; interim execution observed; full qualification pending.
 
 Replay all 15 BENCH-005H-LONG synthetic retrieval fixtures at their original input lengths (~16K, 32K, 64K, 96K, 120K; target at beginning/middle/end) in each of two Strata Compact 131072-context configurations: MTP off and on. Preserve original messages, temperature, response format and output limit; change only model ID and engine-specific reasoning control. Record message hashes, exact retrieval, reported input/output/cache token counts, native prefill/decode timings, end-to-end latency, drafting counters, GPU telemetry and host memory snapshots. The llama.cpp reference passed 15/15 and reported 973110 prompt tokens. Twenty-nine or fewer successful requests cannot establish 30/30 qualification. Actual input lengths and runtime context need verification; reported counts alone cannot establish absence of every kind of truncation.
 
 Preparation produced a new harness and reused the qualified deployment runner with shared lock and restoration trap; syntax checks passed. Initial fixture check stopped before deployment because the original files were nested in the llama.cpp evidence subdirectory. A subsequent directory listing confirmed all 15 request/response/result triplets; baseline health was OK. Corrected path and full fixture integrity validation were supplied to the operator but their execution is not yet confirmed. No new performance or correctness result, hardware installation, or production promotion claimed. MTP off/on comparison is within the same Strata representation; cross-engine comparison remains confounded by model representation and cache behavior.
 
-Existing 005K-A results are short-prompt runtime qualification only. Preserve pre-change hardware profile and capture model hashes and effective settings before any hardware swap. 
+Existing 005K-A results are short-prompt runtime qualification only. Preserve pre-change hardware profile and capture model hashes and effective settings before any hardware swap.
+
+## December 6 interim progress
+
+At 00:46 ET the 131072-context Strata Compact run was observed in A1 MTP-off at the 120K-beginning test. The immediately preceding 96K-end request passed exact retrieval with 94691 reported input tokens (reference 94624), 38 output tokens, no cached tokens or drafts, native prefill 129.6 tok/s and decode 42.9 tok/s; wall time 731.324 s. Sampled GPU temperature 51°C, power 143 W, allocation 14515 MiB at 100% utilization. These are point observations, not full-phase telemetry or a 120K result. The owner reported an accidental Ctrl+C; last supplied process snapshot showed the run active, but final completion and baseline restoration have not been verified. Preserve the original CPU revision; no upgrade or MTP-on result claimed.

@@ -3,3 +3,5 @@
 Results will be organized by vendor, GPU, model and run date. [Tesla P40 / Qwen4 — 2026-12-04](nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md): operator-observed summary results; raw evidence not distributed.
 
 - [RTX 3060 / Qwen4 — 2026-12-05](nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-05/README.md): five-run short-prompt throughput qualification.
+
+- [RTX 3070 hardware qualification — 2026-12-06](nvidia/rtx-3070-8gb/hardware-qualification/2026-12-06/README.md): thermal abort and fan response; no inference result.

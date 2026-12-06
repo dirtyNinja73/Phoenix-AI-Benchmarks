@@ -21,7 +21,7 @@ Reproducible local AI research on consumer, legacy enterprise and repurposed har
 | [NVIDIA Tesla P40](hardware/nvidia/tesla-p40/README.md) | Ryzen 7 5700X / 64 GB DDR4 | Pascal compatibility and long-context inference | [Initial report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md) |
 | [NVIDIA Tesla V100 SXM2](hardware/nvidia/tesla-v100-sxm2/README.md) | Xeon W-2225 / capacity pending | Hybrid inference and repurposed accelerator deployment | Planned |
 | [NVIDIA RTX 3060 12 GB](hardware/nvidia/rtx-3060-12gb/README.md) | Ryzen 7 7745HX / 64 GB DDR5 | Throughput and speculative decoding | [8K throughput report](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-05/README.md) |
-| [NVIDIA RTX 3070 8 GB](hardware/nvidia/rtx-3070-8gb/README.md) | Ryzen 7 5800X / 64 GB DDR4 | Smaller models and orchestration | Planned publication |
+| [NVIDIA RTX 3070 8 GB](hardware/nvidia/rtx-3070-8gb/README.md) | Ryzen 9 5900XT / 64 GB DDR4 | Smaller models and orchestration | [Hardware qualification; cooling open](results/nvidia/rtx-3070-8gb/hardware-qualification/2026-12-06/README.md) |
 | [AMD BC-250](hardware/amd/bc-250/README.md) | Integrated platform / shared GDDR6 | Experimental repurposed hardware | AI inference planned |
 
 See [methodology](methodology/README.md), [hardware profiles](hardware/README.md), [benchmark catalog](benchmarks/README.md), [results](results/README.md) and [contribution guide](CONTRIBUTING.md).
@@ -62,4 +62,4 @@ Our AI rigs follow a naming convention inspired by the 1995 film *Hackers*. Our 
 
 ## Was the upgrade worth it?
 
-We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's 5800X to the planned 5900XT. Did it make a difference? We shall find out. See [upgrade experiments](comparisons/README.md), [benchmark run template](methodology/benchmark-run-template.md) and [hardware change template](methodology/hardware-change-template.md). No upgrade results yet.
+We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's historical 5800X to the installed 5900XT. Did it make a difference? We shall find out. See [upgrade experiments](comparisons/README.md), [benchmark run template](methodology/benchmark-run-template.md) and [hardware change template](methodology/hardware-change-template.md). Initial RTX 3070 hardware qualification recorded; matched inference improvement not yet measured.
