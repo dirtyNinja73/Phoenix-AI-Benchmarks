@@ -1,6 +1,6 @@
 # BENCH-005H — Shared-context retrieval qualification
 
-2026-12-05. Single Tesla P40, Ryzen 7 5700X, 64 GB DDR4-2400, Debian 13, NVIDIA 580.178.04. llama.cpp Q3 128K vs Strata Compact 8K (terminal 0.2.28, engine 0.1.75.1). Nine requests each: synthetic asset records (25/75/150 distractors), unique seeded target at 5%, 50%, 95% record positions, exact asset/code/revision validation, JSON object mode, temperature 0, reasoning off, max output 256.
+2026-12-05. Single Tesla P40, Ryzen 7 5700X, 64 GB DDR4-2400, Debian 13, NVIDIA 580.178.04. llama.cpp Q3 128K vs Strata Compact 8K (terminal 0.2.28, engine 0.1.75 (fourth version component: 1)). Nine requests each: synthetic asset records (25/75/150 distractors), unique seeded target at 5%, 50%, 95% record positions, exact asset/code/revision validation, JSON object mode, temperature 0, reasoning off, max output 256.
 
 | Tier | llama.cpp prompt tokens | Strata prompt tokens | llama.cpp mean prefill tok/s | Strata mean prefill tok/s | llama.cpp mean wall s | Strata mean wall s |
 |---|---:|---:|---:|---:|---:|---:|
