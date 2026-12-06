@@ -1,6 +1,6 @@
 # BENCH-005F-MLOCK — PLE memory residency experiment
 
-Date: 2026-12-05. Hardware: single Tesla P40 (SM 6.1), Ryzen 7 5700X, 64 GB DDR4-2400, Debian 13, NVIDIA 580.178.04. Strata terminal 0.2.28 (build 0.1.75.0), engine 0.1.75.1 CUDA12, Qwen4-35B-A3B Compact 8K (int8 KV).
+Date: 2026-12-05. Hardware: single Tesla P40 (SM 6.1), Ryzen 7 5700X, 64 GB DDR4-2400, Debian 13, NVIDIA 580.178.04. Strata terminal 0.2.28 (build 0.1.75 (fourth version component: 0)), engine 0.1.75 (fourth version component: 1) CUDA12, Qwen4-35B-A3B Compact 8K (int8 KV).
 
 ## Hypothesis and method
 
