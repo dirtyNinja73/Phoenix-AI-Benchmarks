@@ -18,8 +18,8 @@ Current revision: [AMPERE3070-5900XT-20261206](revisions/AMPERE3070-5900XT-20261
 | RAM reported / configured speed | 2400 / 2400 MT/s (SMBIOS); label rating not independently verified |
 | Total RAM | 64 GB |
 | OS | Debian 13; kernel 6.12.118+deb13-amd64 (Dec 5) |
-| NVIDIA driver | 590.48.01 |
-| CUDA compatibility | 13.1 reported by NVIDIA-SMI |
+| NVIDIA driver | 620.70.10 stock open kernel module (Dec 6 evening; prior 590.48.01 historical) |
+| CUDA compatibility | 13.5 UMD reported by NVIDIA-SMI (Dec 6 evening) |
 | Case | Replacement smoked-window case from Micro Center; exact model pending |
 | Storage | Samsung 960 EVO 1 TB NVMe, firmware 2B7QCXE7 (Dec 5) |
 | PSU | Rosewill VMG 750 W 80 Plus Gold, fully modular; operator-reported |
@@ -47,3 +47,7 @@ See [revision record](revisions/AMPERE3070-5800X-BASE.md). The original revision
 Operator-provided live inventory confirms ASUS TUF GAMING B550-PLUS WIFI II (SMBIOS Rev X.0x, physical PCB revision not verified), AMI BIOS 3645 (2026-09-10), four Kingston XRGM6C-MIB 16 GB DDR4 DIMMs, dual-rank, 2400 MT/s reported and configured, 1.2 V configured, 62 GiB OS-visible RAM, Debian 13 kernel 6.12.118+deb13-amd64 and Docker 29.10.1. Module label rating is not independently verified. All four slots are populated: DIMM_A1 (BANK 0), DIMM_A2 (BANK 1), DIMM_B1 (BANK 2), DIMM_B2 (BANK 3). Each reports the same 16 GB Kingston XRGM6C-MIB dual-rank DDR4 configuration.
 
 Ryzen 7 5800X (8C/16T, reported maximum 4851 MHz). Samsung SSD 960 EVO 1 TB NVMe reports 931.5G and firmware 2B7QCXE7. RTX 3070 GA104 PCI ID 10de:2484 rev a1 detected; NVIDIA-SMI could not communicate with the driver. Current driver version, usable VRAM, VBIOS, PCIe negotiated link and power limits therefore remain unverified. GPU inference baseline is pending driver recovery; no root cause or performance result is asserted.
+
+## December 6 evening recovery
+
+Fresh Debian 13 installation; stock NVIDIA open kernel module verified. Root ext4 915 GiB with 8 GiB swapfile. Independent fan test reproduced zero RPM on fan 0 at 75% target and fan 1 reached 3038 RPM. No sustained load qualified. Model and runtime staged, inference held pending cooling repair. See [updated qualification](../../../results/nvidia/rtx-3070-8gb/hardware-qualification/2026-12-06/README.md).
