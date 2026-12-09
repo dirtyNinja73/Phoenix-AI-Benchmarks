@@ -32,3 +32,7 @@ Retest kernel counters pswpin 0→0, pswpout 12→12; 442/442 valid GPU samples,
 
 ## Limitations
 Summary-only operator evidence; no raw logs, prompts, internal paths, endpoints, machine identifiers or private topology distributed. No comprehensive reasoning/tool execution, concurrency, sustained service, reboot persistence, or Cloudroom 128K claim. GPU power is not whole-system power. No CPU speedup conclusion: model and workload differ from previous report. Hardware memory qualification is separate. MTP and CUDA KV optimization require independent compatible-runtime tests.
+
+## Post-promotion observation
+
+A subsequent operator inventory captured the qualified 64K container healthy after approximately one hour of uptime, with its model bind mount read-only and exact file size reconfirmed (31432015456 bytes). Original UD-Q3 split model retained separately. This is a point-in-time observation, not a continuous stability test or reboot qualification. No private paths or service endpoints published.
