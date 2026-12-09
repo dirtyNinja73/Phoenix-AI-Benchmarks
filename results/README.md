@@ -9,3 +9,5 @@ Results will be organized by vendor, GPU, model and run date. [Tesla P40 / Qwen4
 - [Tesla P40 / Cloudroom 4-bit — 2026-12-08](nvidia/tesla-p40/qwen4-35b-a3b-cloudroom/2026-12-08/README.md): 64K allocation, 61445 actual input on zero-new-swap retest; summary-only qualification and operational acceptance.
 
 - [GTX 1660 SUPER / Qwen4 — 2026-12-09](nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09/README.md): matched x8/x16 and engine comparison, 30 measured runs, summary-only evidence.
+
+- [Tesla P40 / Qwen4 MTP — 2026-12-09](nvidia/tesla-p40/qwen4-35b-a3b/2026-12-09-mtp/README.md): seven configurations, nine sessions, 45 measured coding requests, 270 semantic requests; nonregression passed, overall qualification failed.
