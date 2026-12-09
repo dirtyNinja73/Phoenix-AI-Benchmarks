@@ -1,0 +1,8 @@
+suite,engine,requests,strict_passes,mean_decode_tps,mean_ttft_ms,exact_token_matches_reference
+003A,strata_adaptive,12,12,25.398,1332.808,
+003B,strata_deterministic,12,12,17.246,1666.533,12
+003C,llama_cpp_cpu_moe,12,12,17.857,,12
+004_round_01,strata_adaptive,12,12,25.376,1327.025,12
+004_round_02,strata_adaptive,12,12,25.291,1328.892,12
+004_round_03,strata_adaptive,12,12,25.547,1332.842,12
+004_total,strata_adaptive,36,36,25.404,1329.586,36

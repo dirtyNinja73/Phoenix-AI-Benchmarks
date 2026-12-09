@@ -136,3 +136,7 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 ## December 9: Pascal speculative decoding research
 
 [QWEN4-MTP-001 report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-09-mtp/README.md): updated external D3 67.692 tok/s five-run mean (+69.41% vs matched disabled), 70.132 tok/s runs 2–5, 54/54 short semantic control matches for each of D2 and D3. 48/54 absolute correctness, coding exact-output gate FAIL, intermittent host swap documented. Separate 5800X/8K workload; do not mix with historical GPU leaderboard. No production promotion.
+
+## December 9: GTX 1660 SUPER semantic qualification
+
+[Three-way semantic and repeatability report](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-semantic/README.md) · [CSV](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-semantic/summary.csv). All three configurations improved from 8/12 to 12/12 strict passes with a prompt-only revision; 36/36 additional adaptive runs matched reference tokens. This closes the bounded short-fixture semantic gate listed above, not production or long-context qualification.
