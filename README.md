@@ -129,3 +129,6 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 
 [Read the Tesla P40 Cloudroom 4-bit report](results/nvidia/tesla-p40/qwen4-35b-a3b-cloudroom/2026-12-08/README.md): Ryzen 7 5800X, 65536 allocated context, 61445 actual input on zero-new-swap retest, 26.225 decode tok/s, 18/18 synthetic markers across both attempts. Historical qualification and live promotion passed. Different model/CPU/workload from the leaderboard baseline; not a matched upgrade comparison.
 
+## December 9 research backlog — nvdriver and dual Ampere
+
+[Proposed qualification plan](comparisons/nvdriver-dual-ampere-plan.md): RTX 3060 + RTX 3070 on the Dell workstation, stock versus experimental PCIe peer access. No deployment or benchmark results claimed; cooling, power, topology and compatibility gates remain open. No active completion-slot change.
