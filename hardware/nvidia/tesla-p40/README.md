@@ -62,3 +62,7 @@ Live CPU inventory verifies Ryzen 7 5800X (8C/16T), 62 GiB OS-visible RAM and P4
 ## Post-promotion follow-up
 
 December 8 subsequent inventory confirmed the qualified Cloudroom 64K runtime healthy approximately one hour after promotion and the model mount read-only. [Cloudroom report](../../../results/nvidia/tesla-p40/qwen4-35b-a3b-cloudroom/2026-12-08/README.md). Independent bootable memory validation and matched CPU comparison remain separate; no NIC performance claims.
+
+## December 9 MTP campaign (5800X revision)
+
+[Speculative decoding report](../../../results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-09-mtp/README.md): Gen3 x16, 8K context, external D3 67.692 tok/s five-run mean; peak VRAM 20065 MiB and 44 C. Separate matched workload; semantic nonregression bounded, absolute correctness and exact coding gate failed, host reclamation unresolved. No hardware change or production promotion in this campaign.

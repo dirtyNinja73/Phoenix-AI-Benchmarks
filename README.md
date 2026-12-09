@@ -132,3 +132,7 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 ## December 9 research backlog — nvdriver and dual Ampere
 
 [Proposed qualification plan](comparisons/nvdriver-dual-ampere-plan.md): RTX 3060 + RTX 3070 on the Dell workstation, stock versus experimental PCIe peer access. No deployment or benchmark results claimed; cooling, power, topology and compatibility gates remain open. No active completion-slot change.
+
+## December 9: Pascal speculative decoding research
+
+[QWEN4-MTP-001 report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-09-mtp/README.md): updated external D3 67.692 tok/s five-run mean (+69.41% vs matched disabled), 70.132 tok/s runs 2–5, 54/54 short semantic control matches for each of D2 and D3. 48/54 absolute correctness, coding exact-output gate FAIL, intermittent host swap documented. Separate 5800X/8K workload; do not mix with historical GPU leaderboard. No production promotion.
