@@ -5,3 +5,7 @@ Profile GTX1660S-X8-20261209 and GTX1660S-X16-20261209. Operator-observed hardwa
 Both custom CUDA12.4 inference engines passed actual computation. The full AVX512 Strata expert path requires VBMI, absent on this CPU; AVX2 fallback used. No claims about sustained thermal stability or production readiness. This temporary GPU is the regression reference before the planned V100 migration; V100 not installed or tested.
 
 [Matched benchmark](../../../results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09/README.md)
+
+## Commissioning notes
+
+Operator reported initial intermittent POST symptoms during DIMM population tests, eventual successful boot with all eight RDIMMs and a passing RAM diagnostic. Exact diagnostic coverage and root cause are not established; BIOS update deferred. No claim of sustained memory qualification. Preserve the temporary accelerator baseline before V100 conversion.
