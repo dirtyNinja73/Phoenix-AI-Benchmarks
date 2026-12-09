@@ -63,3 +63,7 @@ Our AI rigs follow a naming convention inspired by the 1995 film *Hackers*. Our 
 ## Was the upgrade worth it?
 
 We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's historical 5800X to the installed 5900XT. Did it make a difference? We shall find out. See [upgrade experiments](comparisons/README.md), [benchmark run template](methodology/benchmark-run-template.md) and [hardware change template](methodology/hardware-change-template.md). Initial RTX 3070 hardware qualification recorded; matched inference improvement not yet measured.
+
+## December 8 research update: Cloudroom 64K
+
+[Read the Tesla P40 Cloudroom 4-bit report](results/nvidia/tesla-p40/qwen4-35b-a3b-cloudroom/2026-12-08/README.md): Ryzen 7 5800X, 65536 allocated context, 61445 actual input on zero-new-swap retest, 26.225 decode tok/s, 18/18 synthetic markers across both attempts. Historical qualification and live promotion passed. Different model/CPU/workload from the leaderboard baseline; not a matched upgrade comparison.
