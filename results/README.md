@@ -7,3 +7,5 @@ Results will be organized by vendor, GPU, model and run date. [Tesla P40 / Qwen4
 - [RTX 3070 hardware qualification — 2026-12-06](nvidia/rtx-3070-8gb/hardware-qualification/2026-12-06/README.md): thermal abort and fan response; no inference result.
 
 - [Tesla P40 / Cloudroom 4-bit — 2026-12-08](nvidia/tesla-p40/qwen4-35b-a3b-cloudroom/2026-12-08/README.md): 64K allocation, 61445 actual input on zero-new-swap retest; summary-only qualification and operational acceptance.
+
+- [GTX 1660 SUPER / Qwen4 — 2026-12-09](nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09/README.md): matched x8/x16 and engine comparison, 30 measured runs, summary-only evidence.
