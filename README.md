@@ -67,3 +67,7 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 ## December 8 research update: Cloudroom 64K
 
 [Read the Tesla P40 Cloudroom 4-bit report](results/nvidia/tesla-p40/qwen4-35b-a3b-cloudroom/2026-12-08/README.md): Ryzen 7 5800X, 65536 allocated context, 61445 actual input on zero-new-swap retest, 26.225 decode tok/s, 18/18 synthetic markers across both attempts. Historical qualification and live promotion passed. Different model/CPU/workload from the leaderboard baseline; not a matched upgrade comparison.
+
+## December 9 research update: GTX 1660 SUPER
+
+[Matched PCIe slot and engine comparison](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09/README.md): 33.286 adaptive Strata, 24.964 deterministic Strata, 18.496 llama.cpp tok/s at Gen3 x16. Slot relocation improved deterministic throughput 42.90% with identical output. Separate 32-token/128-token workload from leaderboard; not directly comparable. V100 and semantic qualification pending.

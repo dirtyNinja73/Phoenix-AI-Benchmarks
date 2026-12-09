@@ -1,0 +1,7 @@
+engine,pcie_generation,pcie_width,measured_runs,input_tokens,output_tokens,mean_decode_tps,mean_prefill_tps
+llama.cpp CPU-MoE,3,8,5,32,128,18.293711,37.837453
+llama.cpp CPU-MoE,3,16,5,32,128,18.495721,35.783413
+Strata adaptive,3,8,5,32,128,32.054,40.642
+Strata adaptive,3,16,5,32,128,33.286,44.288
+Strata deterministic,3,8,5,32,128,17.470,29.114
+Strata deterministic,3,16,5,32,128,24.964,35.176
