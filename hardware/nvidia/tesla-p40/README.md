@@ -58,3 +58,7 @@ Ryzen 7 5700X (8C/16T, reported maximum 4663 MHz). ORICO NVMe reports 1.9T and f
 ## December 8 CPU revision
 
 Live CPU inventory verifies Ryzen 7 5800X (8C/16T), 62 GiB OS-visible RAM and P40 driver 580.178.04. [Cloudroom 64K report](../../../results/nvidia/tesla-p40/qwen4-35b-a3b-cloudroom/2026-12-08/README.md) is a distinct model campaign; retain the original 5700X profile for matched testing. Inference acceptance does not close separate hardware memory qualification or establish CPU performance improvement.
+
+## Post-promotion follow-up
+
+December 8 subsequent inventory confirmed the qualified Cloudroom 64K runtime healthy approximately one hour after promotion and the model mount read-only. [Cloudroom report](../../../results/nvidia/tesla-p40/qwen4-35b-a3b-cloudroom/2026-12-08/README.md). Independent bootable memory validation and matched CPU comparison remain separate; no NIC performance claims.
