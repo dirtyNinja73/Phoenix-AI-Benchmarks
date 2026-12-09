@@ -1,0 +1,6 @@
+stage,historical_prompt_tokens,historical_seconds,cpu_prompt_tokens,cpu_seconds,cpu_status,gpu_prompt_tokens,gpu_seconds,gpu_checks_passed,gpu_checks_expected
+CAL-100,4870,13.668,10186,175.693,PASS,10151,18.105,12,12
+CAL-300,13055,17.253,18421,362.392,PASS,18497,26.161,12,12
+D1,16069,22.899,15962,309.191,PASS,15947,23.440,13,13
+D2,32106,54.171,,600.089,CLIENT_TIMEOUT,31718,50.800,13,13
+D3,56197,136.076,,,NOT_RUN,55367,117.943,13,13
