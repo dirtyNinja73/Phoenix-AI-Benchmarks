@@ -19,12 +19,73 @@ Reproducible local AI research on consumer, legacy enterprise and repurposed har
 | Platform | CPU / RAM | Research focus | Publication status |
 |---|---|---|---|
 | [NVIDIA Tesla P40](hardware/nvidia/tesla-p40/README.md) | Ryzen 7 5700X / 64 GB DDR4 | Pascal compatibility and long-context inference | [Initial report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md) |
-| [NVIDIA Tesla V100 SXM2](hardware/nvidia/tesla-v100-sxm2/README.md) | Xeon W-2225 / capacity pending | Hybrid inference and repurposed accelerator deployment | Planned |
+| [NVIDIA GTX 1660 SUPER 6 GiB](hardware/nvidia/gtx-1660-super/README.md) | Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC DDR4 | Hybrid CPU/GPU MoE, PCIe bandwidth and deterministic inference | [Pre-V100 baseline qualified](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09/README.md) |
+| [NVIDIA Tesla V100 SXM2](hardware/nvidia/tesla-v100-sxm2/README.md) | Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC DDR4 | Hybrid inference and repurposed accelerator deployment | Planned accelerator migration on same host; not tested |
 | [NVIDIA RTX 3060 12 GB](hardware/nvidia/rtx-3060-12gb/README.md) | Ryzen 7 7745HX / 64 GB DDR5 | Throughput and speculative decoding | [8K throughput report](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-05/README.md) |
 | [NVIDIA RTX 3070 8 GB](hardware/nvidia/rtx-3070-8gb/README.md) | Ryzen 9 5900XT / 64 GB DDR4 | Smaller models and orchestration | [Hardware qualification; cooling open](results/nvidia/rtx-3070-8gb/hardware-qualification/2026-12-06/README.md) |
 | [AMD BC-250](hardware/amd/bc-250/README.md) | Integrated platform / shared GDDR6 | Experimental repurposed hardware | AI inference planned |
 
 See [methodology](methodology/README.md), [hardware profiles](hardware/README.md), [benchmark catalog](benchmarks/README.md), [results](results/README.md) and [contribution guide](CONTRIBUTING.md).
+
+## December 9 research highlight — 6 GiB VRAM, 512 GiB ECC RAM
+
+**A repurposed Dell Precision 5820 running a 35B-class MoE model at 33.286 tokens/sec on a temporary GTX 1660 SUPER.**
+
+The experiment investigates hybrid inference on a memory-rich workstation rather than treating GPU VRAM as the only usable model capacity.
+
+### Test platform
+
+| Component | Configuration |
+|---|---|
+| Workstation | Dell Precision 5820 Tower |
+| CPU | Intel Xeon W-2225, 4 cores / 8 threads |
+| System RAM | 512 GiB ECC DDR4 RDIMM (8 × 64 GiB), configured 2934 MT/s; 503 GiB OS-visible |
+| GPU | NVIDIA GeForce GTX 1660 SUPER, 6 GiB VRAM |
+| GPU interface | PCIe Gen 3 ×16, verified under load after relocation to SLOT2 |
+| Storage | 1 TB NVMe |
+| OS / kernel | Debian 13 / 6.12.121+deb13-amd64 |
+| NVIDIA driver / runtime | 550.163.01 / custom CUDA 12.4 builds |
+| Inference engines | llama.cpp b12977 and Strata 0.1.78 (local CLI fix) |
+| Source model | Qwen4-35B-A3B-UD-Q3_K_XL |
+
+### Matched short-prompt benchmark
+
+| Inference configuration | Mean decode tok/s | Mean prefill tok/s | Peak VRAM MiB | Repeatable output |
+|---|---:|---:|---:|---|
+| **Strata adaptive** | **33.286** | **44.288** | 5212 | No |
+| Strata deterministic | 24.964 | 35.176 | 5212 | Yes |
+| llama.cpp CPU-MoE | 18.496 | 35.783 | 2858 | Yes |
+
+All results above use PCIe Gen 3 ×16. Same source model and 32 input token IDs, 128 generated tokens, 4096 allocated context, FP16 KV, one warmup and five measured runs per configuration. Strata uses a prepared weight pack with documented compatibility conversions and counts 31 prefill tokens versus llama.cpp's 32; identical source does not imply identical arithmetic. No speculative drafts were proposed in the Strata tests. Output repeatability refers to the tested workload within each configuration, not semantic correctness.
+
+Strata adaptive delivered **79.97% higher decode throughput**, and deterministic mode delivered **34.97% higher throughput**, than the tested llama.cpp CPU-MoE configuration. These are configuration-specific results, not an exhaustive engine ranking. This workload differs from the existing P40/RTX 3060 leaderboard, so it is reported separately.
+
+### Was the PCIe upgrade worth it?
+
+| Engine configuration | Gen 3 ×8 | Gen 3 ×16 | Decode improvement |
+|---|---:|---:|---:|
+| llama.cpp CPU-MoE | 18.294 | 18.496 | +1.10% |
+| Strata adaptive | 32.054 | 33.286 | +3.84% |
+| Strata deterministic | 17.470 | 24.964 | **+42.90%** |
+
+Moving the existing GPU to an electrically ×16 slot cost no additional hardware. Deterministic Strata retained identical output sequences across relocation; reported ring wait fell from 48.877 ms (×8 single run) to 33.580 ms (×16 five-run mean). The larger gain is consistent with GPU expert transfers being more important in deterministic mode. The ×16 link was confirmed under load, PCIe AER counters were unchanged, and no matching kernel errors were reported.
+
+### Why the 512 GiB RAM platform matters
+
+Strata's measured resident expert arena was 15.03 GiB, with approximately 1.73 GiB of GPU expert cache (1177 slots). The host provides substantial headroom for CPU-resident experts and future PLE and memory allocation experiments, but RAM capacity is not equivalent to memory bandwidth or GPU VRAM. The tested Xeon's missing AVX512-VBMI extension selects the AVX2 expert fallback; no unsupported ISA was forced.
+
+Separate Cloudroom 4-bit llama.cpp experiments reached 24.653 decode tok/s using CPU-MoE, and 13.184 decode tok/s at 32000 input tokens with a 32768-token allocation (single execution, not retrieval qualification). That model is not part of the matched UD-Q3 comparison; its mixed gate/up quantization was rejected by the Strata packer.
+
+### Evidence and next steps
+
+- 30 measured runs across six configurations, 3840 generated tokens, plus six warmups; nine host-local evidence files checksum verified.
+- Peak GPU temperatures on ×16: 57°C llama.cpp, 64°C adaptive Strata, 63°C deterministic Strata. Short runs only.
+- Custom CUDA 12.4 builds resolved an unsupported PTX toolchain failure; Strata's CLI segmentation fault was remediated with a minimal printf escape patch.
+- Semantic correctness, sustained thermal stability, PLE direct/mmap/RAM, huge pages, partial expert offload, long-context Strata and Tesla V100 regression remain pending. The V100 has not been installed or benchmarked.
+
+[Full research report](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09/README.md) · [Benchmark CSV](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09/summary.csv) · [Hardware profile](hardware/nvidia/gtx-1660-super/README.md)
+
+Operator-observed summary evidence; no independent reproduction, raw private logs or model weights distributed.
 
 ## Evidence standard
 
@@ -68,6 +129,3 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 
 [Read the Tesla P40 Cloudroom 4-bit report](results/nvidia/tesla-p40/qwen4-35b-a3b-cloudroom/2026-12-08/README.md): Ryzen 7 5800X, 65536 allocated context, 61445 actual input on zero-new-swap retest, 26.225 decode tok/s, 18/18 synthetic markers across both attempts. Historical qualification and live promotion passed. Different model/CPU/workload from the leaderboard baseline; not a matched upgrade comparison.
 
-## December 9 research update: GTX 1660 SUPER
-
-[Matched PCIe slot and engine comparison](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09/README.md): 33.286 adaptive Strata, 24.964 deterministic Strata, 18.496 llama.cpp tok/s at Gen3 x16. Slot relocation improved deterministic throughput 42.90% with identical output. Separate 32-token/128-token workload from leaderboard; not directly comparable. V100 and semantic qualification pending.
