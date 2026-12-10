@@ -144,3 +144,7 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 ## December 9: GPT-OSS P40 GPU recovery and long-context regression
 
 [Report](results/nvidia/tesla-p40/gpt-oss-20b/2026-12-09/README.md) · [CSV](results/nvidia/tesla-p40/gpt-oss-20b/2026-12-09/summary.csv). Ollama 0.40.21 CUDA 12 backend, 25/25 layers, 65536 allocated context, 55367 demonstrated input, 63/63 retrieval checks and 48 valid placement samples. CPU fallback timed out; restored GPU suite 237s wall. Separate model and workload from leaderboard; no controlled GPU-only speedup claim.
+
+## December 9: GTX 1660 SUPER PLE memory qualification
+
+[Report](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-ple/README.md) and [CSV](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-ple/summary.csv): 30 measured runs across direct, mmap and locked RAM; mmap selected as experimental baseline with comparable throughput, zero observed warm-cache host NVMe reads and 12/12 exact semantic/token matches. Supersedes PLE-pending status above. No production or long-context Strata qualification; separate from leaderboard.
