@@ -129,3 +129,7 @@ Same workstation previously ran GTX 1660 SUPER with Qwen4-35B-A3B-UD-Q3_K_XL. Th
 Original diagrams reconstructed from operator observations and prior seller documentation. References carried forward, not independently revalidated in this publication. Summary-only evidence; no raw logs, photos, serial numbers, private host identifiers, network topology or model weights published. No independent reproduction or production qualification.
 
 **Old Silicon. New Purpose. Evidence before announcement.**
+
+## December 16 follow-up: cooling checklist
+
+Operator marked all seven final cooling preflight checklist items complete: thermal paste at the spreader/cold-plate interface, HBM2 contact, even mounting pressure, correctly rated continuous 12 V pump supply and full-speed operation, both radiator fans operating with final wiring, VRM airflow and electrical isolation. This is operator self-attestation, not measured RPM, contact-pressure, controller-rating or thermal-load evidence; exact final supply/controller topology has not been separately provided. Sustained cooling, temperature telemetry and electrical power-on clearance remain pending. AT + ON is proposed, not confirmed standalone behavior or permission to energize.
