@@ -27,6 +27,37 @@ Reproducible local AI research on consumer, legacy enterprise and repurposed har
 
 See [methodology](methodology/README.md), [hardware profiles](hardware/README.md), [benchmark catalog](benchmarks/README.md), [results](results/README.md) and [contribution guide](CONTRIBUTING.md).
 
+## Latest research — December 16: Volta returns
+
+**Tesla V100 SXM2 16 GB + 512 GiB ECC RAM: converting a server accelerator into a workstation inference platform.**
+
+The next experiment builds on the qualified GTX 1660 SUPER baseline below. The Dell Precision 5820 now has a mechanically assembled V100 conversion using a TNS-SXM2-2P54S carrier, dual SlimSAS cables and a Thermalright Aqua Elite 240 AIO. The V100 is not yet electrically qualified or benchmarked.
+
+```mermaid
+flowchart TD
+ H["Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC"] -->|SLOT2, Gen3 x16 target| A["RTE162P54B-2UR host card"]
+ A -->|Two numbered SlimSAS links| C["TNS-SXM2-2P54S carrier"]
+ C --> V["Tesla V100 SXM2 / 16 GB HBM2"]
+ P["950 W PSU / two independently rated harnesses proposed"] -.-> C
+ F["240 mm AIO / heat spreader"] --> V
+ H -->|SLOT4 proposed| Q["Quadro K420 / POST only"]
+```
+
+| Milestone | Status |
+|---|---|
+| Mechanical assembly and initial pump/fan test | Operator confirmed |
+| Seven-item cooling preflight | Operator checklist complete; measured thermal validation pending |
+| Above 4G MMIO | Enabled |
+| Host driver and management recovery | NVIDIA 550 preserved; two failed services under investigation |
+| Carrier power and standalone sequencing | HOLD |
+| V100 enumeration, CUDA execution and benchmarks | Not tested |
+
+**What we learned:** the spare display GPU was a Kepler K420 rather than a Maxwell K620. NVIDIA 550 rejects it, so the intended role is firmware POST only; coexistence with Volta has not been tested. The container toolkit was updated to 1.20.3 without replacing the driver or kernel. The report distinguishes proposed wiring from confirmed behavior and includes mechanical, connector, cooling and power diagrams.
+
+[Read the complete VOLTA-001 progress report and diagrams](results/nvidia/tesla-v100-sxm2/hardware-qualification/2026-12-16/README.md) · [V100 hardware profile](hardware/nvidia/tesla-v100-sxm2/README.md)
+
+No new leaderboard result. Electrical clearance, measured cooling and matched regression remain open.
+
 ## December 9 research highlight — 6 GiB VRAM, 512 GiB ECC RAM
 
 **A repurposed Dell Precision 5820 running a 35B-class MoE model at 33.286 tokens/sec on a temporary GTX 1660 SUPER.**
@@ -149,6 +180,3 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 
 [Report](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-ple/README.md) and [CSV](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-ple/summary.csv): 30 measured runs across direct, mmap and locked RAM; mmap selected as experimental baseline with comparable throughput, zero observed warm-cache host NVMe reads and 12/12 exact semantic/token matches. Supersedes PLE-pending status above. No production or long-context Strata qualification; separate from leaderboard.
 
-## December 16: Tesla V100 SXM2 conversion checkpoint
-
-[Hardware progress report and diagrams](results/nvidia/tesla-v100-sxm2/hardware-qualification/2026-12-16/README.md) — module orientation, numbered SlimSAS routing, cooling stack, proposed power topology and host preflight. Mechanical assembly and initial cooling operation operator-confirmed; electrical clearance, V100 enumeration and inference remain pending. Prior GTX results preserved; no V100 leaderboard entry.
