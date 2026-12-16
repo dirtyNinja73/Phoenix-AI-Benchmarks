@@ -15,3 +15,5 @@ Results will be organized by vendor, GPU, model and run date. [Tesla P40 / Qwen4
 - [GTX 1660 SUPER / Qwen4 semantic qualification and repeatability (2026-12-09)](nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-semantic/README.md) — 72/72 revised strict passes, 12 distinct fixtures; separate from fixed-length throughput.
 
 - [GTX 1660 SUPER / Qwen4 PLE qualification (2026-12-09)](nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-ple/README.md): 30 measured runs, mmap experimental baseline, 12/12 strict semantic and token matches.
+
+- [Tesla V100 SXM2 hardware checkpoint (2026-12-16)](nvidia/tesla-v100-sxm2/hardware-qualification/2026-12-16/README.md): mechanical assembly and initial cooling operation, diagrams, host preflight; no V100 inference result.
