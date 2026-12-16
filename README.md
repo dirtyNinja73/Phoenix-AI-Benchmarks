@@ -20,7 +20,7 @@ Reproducible local AI research on consumer, legacy enterprise and repurposed har
 |---|---|---|---|
 | [NVIDIA Tesla P40](hardware/nvidia/tesla-p40/README.md) | Ryzen 7 5700X / 64 GB DDR4 | Pascal compatibility and long-context inference | [Initial report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md) |
 | [NVIDIA GTX 1660 SUPER 6 GiB](hardware/nvidia/gtx-1660-super/README.md) | Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC DDR4 | Hybrid CPU/GPU MoE, PCIe bandwidth and deterministic inference | [Pre-V100 baseline qualified](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09/README.md) |
-| [NVIDIA Tesla V100 SXM2](hardware/nvidia/tesla-v100-sxm2/README.md) | Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC DDR4 | Hybrid inference and repurposed accelerator deployment | Planned accelerator migration on same host; not tested |
+| [NVIDIA Tesla V100 SXM2](hardware/nvidia/tesla-v100-sxm2/README.md) | Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC DDR4 | Hybrid inference and repurposed accelerator deployment | [Mechanical assembly checkpoint; electrical HOLD](results/nvidia/tesla-v100-sxm2/hardware-qualification/2026-12-16/README.md) |
 | [NVIDIA RTX 3060 12 GB](hardware/nvidia/rtx-3060-12gb/README.md) | Ryzen 7 7745HX / 64 GB DDR5 | Throughput and speculative decoding | [8K throughput report](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-05/README.md) |
 | [NVIDIA RTX 3070 8 GB](hardware/nvidia/rtx-3070-8gb/README.md) | Ryzen 9 5900XT / 64 GB DDR4 | Smaller models and orchestration | [Hardware qualification; cooling open](results/nvidia/rtx-3070-8gb/hardware-qualification/2026-12-06/README.md) |
 | [AMD BC-250](hardware/amd/bc-250/README.md) | Integrated platform / shared GDDR6 | Experimental repurposed hardware | AI inference planned |
@@ -148,3 +148,7 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 ## December 9: GTX 1660 SUPER PLE memory qualification
 
 [Report](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-ple/README.md) and [CSV](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-ple/summary.csv): 30 measured runs across direct, mmap and locked RAM; mmap selected as experimental baseline with comparable throughput, zero observed warm-cache host NVMe reads and 12/12 exact semantic/token matches. Supersedes PLE-pending status above. No production or long-context Strata qualification; separate from leaderboard.
+
+## December 16: Tesla V100 SXM2 conversion checkpoint
+
+[Hardware progress report and diagrams](results/nvidia/tesla-v100-sxm2/hardware-qualification/2026-12-16/README.md) — module orientation, numbered SlimSAS routing, cooling stack, proposed power topology and host preflight. Mechanical assembly and initial cooling operation operator-confirmed; electrical clearance, V100 enumeration and inference remain pending. Prior GTX results preserved; no V100 leaderboard entry.
