@@ -20,12 +20,43 @@ Reproducible local AI research on consumer, legacy enterprise and repurposed har
 |---|---|---|---|
 | [NVIDIA Tesla P40](hardware/nvidia/tesla-p40/README.md) | Ryzen 7 5700X / 64 GB DDR4 | Pascal compatibility and long-context inference | [Initial report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md) |
 | [NVIDIA GTX 1660 SUPER 6 GiB](hardware/nvidia/gtx-1660-super/README.md) | Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC DDR4 | Hybrid CPU/GPU MoE, PCIe bandwidth and deterministic inference | [Pre-V100 baseline qualified](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09/README.md) |
-| [NVIDIA Tesla V100 SXM2](hardware/nvidia/tesla-v100-sxm2/README.md) | Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC DDR4 | Hybrid inference and repurposed accelerator deployment | Planned accelerator migration on same host; not tested |
+| [NVIDIA Tesla V100 SXM2](hardware/nvidia/tesla-v100-sxm2/README.md) | Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC DDR4 | Hybrid inference and repurposed accelerator deployment | [Mechanical assembly checkpoint; electrical HOLD](results/nvidia/tesla-v100-sxm2/hardware-qualification/2026-12-16/README.md) |
 | [NVIDIA RTX 3060 12 GB](hardware/nvidia/rtx-3060-12gb/README.md) | Ryzen 7 7745HX / 64 GB DDR5 | Throughput and speculative decoding | [8K throughput report](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-05/README.md) |
 | [NVIDIA RTX 3070 8 GB](hardware/nvidia/rtx-3070-8gb/README.md) | Ryzen 9 5900XT / 64 GB DDR4 | Smaller models and orchestration | [Hardware qualification; cooling open](results/nvidia/rtx-3070-8gb/hardware-qualification/2026-12-06/README.md) |
 | [AMD BC-250](hardware/amd/bc-250/README.md) | Integrated platform / shared GDDR6 | Experimental repurposed hardware | AI inference planned |
 
 See [methodology](methodology/README.md), [hardware profiles](hardware/README.md), [benchmark catalog](benchmarks/README.md), [results](results/README.md) and [contribution guide](CONTRIBUTING.md).
+
+## Latest research — December 16: Volta returns
+
+**Tesla V100 SXM2 16 GB + 512 GiB ECC RAM: converting a server accelerator into a workstation inference platform.**
+
+The next experiment builds on the qualified GTX 1660 SUPER baseline below. The Dell Precision 5820 now has a mechanically assembled V100 conversion using a TNS-SXM2-2P54S carrier, dual SlimSAS cables and a Thermalright Aqua Elite 240 AIO. The V100 is not yet electrically qualified or benchmarked.
+
+```mermaid
+flowchart TD
+ H["Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC"] -->|SLOT2, Gen3 x16 target| A["RTE162P54B-2UR host card"]
+ A -->|Two numbered SlimSAS links| C["TNS-SXM2-2P54S carrier"]
+ C --> V["Tesla V100 SXM2 / 16 GB HBM2"]
+ P["950 W PSU / two independently rated harnesses proposed"] -.-> C
+ F["240 mm AIO / heat spreader"] --> V
+ H -->|SLOT4 proposed| Q["Quadro K420 / POST only"]
+```
+
+| Milestone | Status |
+|---|---|
+| Mechanical assembly and initial pump/fan test | Operator confirmed |
+| Seven-item cooling preflight | Operator checklist complete; measured thermal validation pending |
+| Above 4G MMIO | Enabled |
+| Host driver and management recovery | NVIDIA 550 preserved; two failed services under investigation |
+| Carrier power and standalone sequencing | HOLD |
+| V100 enumeration, CUDA execution and benchmarks | Not tested |
+
+**What we learned:** the spare display GPU was a Kepler K420 rather than a Maxwell K620. NVIDIA 550 rejects it, so the intended role is firmware POST only; coexistence with Volta has not been tested. The container toolkit was updated to 1.20.3 without replacing the driver or kernel. The report distinguishes proposed wiring from confirmed behavior and includes mechanical, connector, cooling and power diagrams.
+
+[Read the complete VOLTA-001 progress report and diagrams](results/nvidia/tesla-v100-sxm2/hardware-qualification/2026-12-16/README.md) · [V100 hardware profile](hardware/nvidia/tesla-v100-sxm2/README.md)
+
+No new leaderboard result. Electrical clearance, measured cooling and matched regression remain open.
 
 ## December 9 research highlight — 6 GiB VRAM, 512 GiB ECC RAM
 
@@ -148,3 +179,4 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 ## December 9: GTX 1660 SUPER PLE memory qualification
 
 [Report](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-ple/README.md) and [CSV](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-ple/summary.csv): 30 measured runs across direct, mmap and locked RAM; mmap selected as experimental baseline with comparable throughput, zero observed warm-cache host NVMe reads and 12/12 exact semantic/token matches. Supersedes PLE-pending status above. No production or long-context Strata qualification; separate from leaderboard.
+
