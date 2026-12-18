@@ -16,3 +16,25 @@ Publish sanitized raw evidence when available, or explicitly identify summary-on
 
 - [Benchmark run template](benchmark-run-template.md)
 - [Hardware change A/B template](hardware-change-template.md)
+
+## Planned agent-assisted benchmark workflow
+
+The next orchestration experiment will assess whether a local agent can
+reconcile existing benchmark evidence, plan a bounded run and produce a
+reviewable report. Native Hermes Kanban is an evaluation candidate, not a
+qualified deployment. See [upstream documentation](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/kanban.md)
+and [worker review guidance](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/kanban-worker-lanes.md).
+
+| Stage | Evidence and acceptance gate |
+| --- | --- |
+| Read-only reconciliation | All quantitative claims traceable to existing evidence; missing data explicit |
+| Plan and approve | Fixed workload, model, runtime, eligible hardware and human authorization |
+| Execute | Approved workload only, bounded resource use, complete run metadata |
+| Independent QA | Seeded bad output rejected; corrected result verified against fixtures |
+| Delivery | Sanitized artifacts, failures, human verdict and reproducibility limits |
+
+Test permission denial, dependency gating, timeouts, retries, duplicate avoidance
+and audit continuity in an isolated environment before any live benchmark.
+No autonomous publication, hardware changes or model promotion. Preserve
+existing hardware qualification holds. No new measured results or leaderboard
+changes; operational infrastructure and private evidence remain unpublished.
