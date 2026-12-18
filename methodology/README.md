@@ -38,3 +38,14 @@ and audit continuity in an isolated environment before any live benchmark.
 No autonomous publication, hardware changes or model promotion. Preserve
 existing hardware qualification holds. No new measured results or leaderboard
 changes; operational infrastructure and private evidence remain unpublished.
+
+### Optional cross-harness comparison
+
+Paperclip is an additional research candidate with documented Hermes adapters,
+approval controls and task watchdogs. Evaluate it only after the native Kanban
+baseline, using identical evidence fixtures, model/runtime and success criteria.
+Measure correct completion, latency, token usage, resource consumption, denied
+actions, retries, review and operator intervention. A successful process exit
+without valid evidence is a failure. Use one scheduler per task; monetary
+budgets do not substitute for local GPU and runtime limits. No deployment or
+benchmark result is claimed. See [Paperclip upstream](https://github.com/paperclipai/paperclip).
