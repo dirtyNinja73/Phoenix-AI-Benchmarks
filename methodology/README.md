@@ -49,3 +49,14 @@ actions, retries, review and operator intervention. A successful process exit
 without valid evidence is a failure. Use one scheduler per task; monetary
 budgets do not substitute for local GPU and runtime limits. No deployment or
 benchmark result is claimed. See [Paperclip upstream](https://github.com/paperclipai/paperclip).
+
+### Optional voice and screen-agent evaluation
+
+A future isolated comparison may evaluate Freefall against native voice
+interfaces using synthetic desktop fixtures. Separate speech recognition,
+vision grounding, action correctness, latency, resource use, approval and
+interruption behavior. Verify local-only inference for both planning and
+decision models, no unexpected network egress, zero injected events in
+guidance/dry-run modes and no sensitive capture. Text-only models cannot
+directly process screenshots. No operational deployment, new hardware result
+or leaderboard change. See [Freefall upstream](https://github.com/walidboulanouar/freefall).
