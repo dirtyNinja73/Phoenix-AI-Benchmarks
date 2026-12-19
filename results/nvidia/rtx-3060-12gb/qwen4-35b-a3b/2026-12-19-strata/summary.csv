@@ -1,0 +1,5 @@
+allocated_context,short_runs,short_prompt_tokens,short_completion_tokens_each,short_decode_median_tps,short_prefill_median_tps,retrieval_input_tokens,retrieval_completion_tokens,retrieval_prefill_tps,retrieval_decode_tps,retrieval_pass,long_perf_input_tokens,long_perf_completion_tokens,long_prefill_tps,long_decode_tps,long_cached_tokens,initial_gpu_expert_cache_gib,min_sampled_free_vram_mib,peak_sampled_temp_c,strict_json_pass,overall_verdict
+8192,3,53,256,60.3,143.6,,,,,,,,,,,7.85,,,false,FAIL_JSON_FORMAT
+16384,3,53,256,60.5,143.9,14597,24,1944.0,54.5,true,,,,,,7.75,526,49,true,PASS
+32768,3,53,256,59.3,141.7,29091,24,1937.2,64.5,true,29095,256,1941.8,58.9,0,7.73,526,57,true,PASS
+65536,3,53,256,59.8,142.1,58091,24,1938.5,63.5,true,58095,256,1924.6,56.9,0,7.68,526,64,true,PASS
