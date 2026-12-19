@@ -66,3 +66,7 @@ December 8 subsequent inventory confirmed the qualified Cloudroom 64K runtime he
 ## December 9 MTP campaign (5800X revision)
 
 [Speculative decoding report](../../../results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-09-mtp/README.md): Gen3 x16, 8K context, external D3 67.692 tok/s five-run mean; peak VRAM 20065 MiB and 44 C. Separate matched workload; semantic nonregression bounded, absolute correctness and exact coding gate failed, host reclamation unresolved. No hardware change or production promotion in this campaign.
+
+## December 19 native Strata checkpoint
+
+5800X revision, 64 GB nominal RAM, driver 580.178.04, CUDA12 engine 0.1.84. [Benchmark report](../../../results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-19-strata/README.md): 29,973 actual input, 42.0 decode tok/s, peak 13,425 MiB used; 10,240 experts retained through full KV allocation. No CPU-only comparison, hardware promotion or sustained thermal qualification.
