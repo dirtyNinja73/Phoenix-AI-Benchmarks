@@ -42,3 +42,7 @@ Speculative decoding, inference throughput and general-purpose agent workload ex
 See [current revision](revisions/AMPERE3060-2TB-20261205.md) and [throughput report](../../../results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-05/README.md).
 
 See [revision record](revisions/AMPERE3060-BASE-20261204.md).
+
+## December 19 inference qualification
+
+The native Qwen4-35B-A3B Compact / Strata CUDA13 context ladder passed bounded 16K, 32K and 64K tests; 8K failed strict JSON formatting. At 64K allocation, a 58,095-token performance input generated 256 tokens at 56.9 tok/s, with 526 MiB minimum sampled free VRAM. This is experimental evidence, not a new hardware revision or production qualification. See the [December 19 report](../../../results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-19-strata/README.md).
