@@ -19,3 +19,5 @@ Results will be organized by vendor, GPU, model and run date. [Tesla P40 / Qwen4
 - [Tesla V100 SXM2 hardware checkpoint (2026-12-16)](nvidia/tesla-v100-sxm2/hardware-qualification/2026-12-16/README.md): mechanical assembly and initial cooling operation, diagrams, host preflight; no V100 inference result.
 
 - [RTX 3060 / Qwen4 Compact Strata context ladder (2026-12-19)](nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-19-strata/README.md): 65,536 configured context, 58,095 actual input, 56.9 tok/s long decode and 59.8 tok/s short median; bounded retrieval passed, 8K strict JSON failure documented. Separate from historical leaderboard.
+
+- [Tesla P40 / Qwen4 Compact native Strata (2026-12-19)](nvidia/tesla-p40/qwen4-35b-a3b/2026-12-19-strata/README.md): 29,973 input, 42.0 decode tok/s, 6/6 long retrieval; 24K cache 99.87% reuse, original strict format gate failed (2/6). Separate from leaderboard.

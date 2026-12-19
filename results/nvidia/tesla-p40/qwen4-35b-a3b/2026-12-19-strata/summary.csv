@@ -1,0 +1,15 @@
+phase,depth_target,arm,prompt_tokens,output_tokens,cached_tokens,prefill_tps,decode_tps,ttft_seconds,elapsed_seconds,drafts,accepted,semantic_pass,strict_format_pass
+F,1024,cold,1014,256,0,307.2,45.3,,8.9559,230,149,true,true
+F,4096,cold,4092,256,0,307.8,43.5,,19.1862,151,115,true,true
+F,8192,cold,8172,256,0,304.7,43.3,,32.7349,150,115,true,true
+F,16384,cold,16374,256,0,301.9,41.0,,60.4916,159,107,true,true
+F,24576,cold,24573,256,0,300.2,41.8,,87.9787,156,111,true,true
+F,30000,cold,29973,256,0,298.4,42.0,,106.5788,155,112,true,true
+F,1024,stream,1010,32,0,299.1,59.4,3.4082,3.9187,25,23,,
+F,30000,stream,29973,32,0,298.5,51.9,100.458,101.0455,22,20,,
+G,8192,cold,8151,22,0,306.2,48.7,26.6533,27.0769,25,16,true,true
+G,8192,active,8154,23,8121,78.7,50.9,.4517,.8749,25,17,true,false
+G,8192,parked,8152,20,8119,71.5,57.6,.4945,.8128,15,14,true,true
+G,24576,cold,24553,23,0,300.2,61.4,81.8295,82.1756,18,17,true,false
+G,24576,active,24552,23,24519,78.5,61.6,.4558,.8005,18,17,true,false
+G,24576,parked,24554,24,24521,68.9,57.5,.5147,.9036,19,17,true,false

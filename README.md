@@ -18,7 +18,7 @@ Reproducible local AI research on consumer, legacy enterprise and repurposed har
 
 | Platform | CPU / RAM | Research focus | Publication status |
 |---|---|---|---|
-| [NVIDIA Tesla P40](hardware/nvidia/tesla-p40/README.md) | Ryzen 7 5700X / 64 GB DDR4 | Pascal compatibility and long-context inference | [Initial report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md) |
+| [NVIDIA Tesla P40](hardware/nvidia/tesla-p40/README.md) | Ryzen 7 5800X / 64 GB DDR4 (Dec 19; historical 5700X baseline retained) | Pascal compatibility and long-context inference | [Initial report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md) |
 | [NVIDIA GTX 1660 SUPER 6 GiB](hardware/nvidia/gtx-1660-super/README.md) | Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC DDR4 | Hybrid CPU/GPU MoE, PCIe bandwidth and deterministic inference | [Pre-V100 baseline qualified](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09/README.md) |
 | [NVIDIA Tesla V100 SXM2](hardware/nvidia/tesla-v100-sxm2/README.md) | Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC DDR4 | Hybrid inference and repurposed accelerator deployment | [Mechanical assembly checkpoint; electrical HOLD](results/nvidia/tesla-v100-sxm2/hardware-qualification/2026-12-16/README.md) |
 | [NVIDIA RTX 3060 12 GB](hardware/nvidia/rtx-3060-12gb/README.md) | Ryzen 7 7745HX / 64 GB DDR5 | Throughput and speculative decoding | [64K Strata report](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-19-strata/README.md) · [Historical 8K report](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-05/README.md) |
@@ -201,3 +201,6 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 
 [Report](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-ple/README.md) and [CSV](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09-ple/summary.csv): 30 measured runs across direct, mmap and locked RAM; mmap selected as experimental baseline with comparable throughput, zero observed warm-cache host NVMe reads and 12/12 exact semantic/token matches. Supersedes PLE-pending status above. No production or long-context Strata qualification; separate from leaderboard.
 
+## December 19 — Pascal native Strata and conversation cache
+
+[Full P40 report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-19-strata/README.md) · [CSV](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-19-strata/summary.csv). Ryzen 7 5800X, CUDA12 engine 0.1.84, Compact + native MTP: 29,973 actual input tokens, 42.0 decode tok/s, 6/6 fresh retrieval; 24K first content 81.8295 s cold versus 0.4558 s active and 0.5147 s parked. Cache reuse 99.87%; 6/6 semantic references but 2/6 strict formatting in cache suite (original overall FAIL retained). 13,425 MiB peak VRAM; no production promotion or historical leaderboard change. Balanced staging planned.
