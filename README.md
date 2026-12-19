@@ -21,13 +21,34 @@ Reproducible local AI research on consumer, legacy enterprise and repurposed har
 | [NVIDIA Tesla P40](hardware/nvidia/tesla-p40/README.md) | Ryzen 7 5700X / 64 GB DDR4 | Pascal compatibility and long-context inference | [Initial report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-04/README.md) |
 | [NVIDIA GTX 1660 SUPER 6 GiB](hardware/nvidia/gtx-1660-super/README.md) | Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC DDR4 | Hybrid CPU/GPU MoE, PCIe bandwidth and deterministic inference | [Pre-V100 baseline qualified](results/nvidia/gtx-1660-super/qwen4-35b-a3b/2026-12-09/README.md) |
 | [NVIDIA Tesla V100 SXM2](hardware/nvidia/tesla-v100-sxm2/README.md) | Dell Precision 5820 / Xeon W-2225 / 512 GiB ECC DDR4 | Hybrid inference and repurposed accelerator deployment | [Mechanical assembly checkpoint; electrical HOLD](results/nvidia/tesla-v100-sxm2/hardware-qualification/2026-12-16/README.md) |
-| [NVIDIA RTX 3060 12 GB](hardware/nvidia/rtx-3060-12gb/README.md) | Ryzen 7 7745HX / 64 GB DDR5 | Throughput and speculative decoding | [8K throughput report](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-05/README.md) |
+| [NVIDIA RTX 3060 12 GB](hardware/nvidia/rtx-3060-12gb/README.md) | Ryzen 7 7745HX / 64 GB DDR5 | Throughput and speculative decoding | [64K Strata report](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-19-strata/README.md) · [Historical 8K report](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-05/README.md) |
 | [NVIDIA RTX 3070 8 GB](hardware/nvidia/rtx-3070-8gb/README.md) | Ryzen 9 5900XT / 64 GB DDR4 | Smaller models and orchestration | [Hardware qualification; cooling open](results/nvidia/rtx-3070-8gb/hardware-qualification/2026-12-06/README.md) |
 | [AMD BC-250](hardware/amd/bc-250/README.md) | Integrated platform / shared GDDR6 | Experimental repurposed hardware | AI inference planned |
 
 See [methodology](methodology/README.md), [hardware profiles](hardware/README.md), [benchmark catalog](benchmarks/README.md), [results](results/README.md) and [contribution guide](CONTRIBUTING.md).
 
-## Latest research — December 16: Volta returns
+## Latest research — December 19: 64K on a single RTX 3060
+
+**Qwen4-35B-A3B Compact with Strata: 58,095 actual input tokens and 56.9 decode tok/s on a 12 GB GPU.**
+
+| Metric | Observed result |
+|---|---:|
+| Configured context | 65,536 tokens |
+| Long performance input / output | 58,095 / 256 tokens |
+| Long performance prefill / decode | 1,924.6 / 56.9 tok/s |
+| Short-prompt median decode at 64K | 59.8 tok/s |
+| Short-prompt median change from 8K | −0.83% |
+| Long retrieval | All three expected markers at 58,091 input tokens |
+| Minimum sampled free VRAM | 526 MiB |
+| Peak sampled temperature | 64°C |
+
+The 16K, 32K and 64K bounded qualifications passed. The 8K test failed strict JSON formatting; a system instruction mitigated it in subsequent tests. Native model installation and explicit family selection resolved earlier preparation failures. The CUDA13 engine and model hashes are recorded, alongside elastic KV and expert-cache behavior.
+
+[Full report](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-19-strata/README.md) · [Benchmark CSV](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-19-strata/summary.csv)
+
+This is a separate native-model workload, not a matched comparison with the historical llama.cpp leaderboard. Full coding quality, general tool-call reliability and sustained stability are not yet qualified.
+
+## December 16 research — Volta returns
 
 **Tesla V100 SXM2 16 GB + 512 GiB ECC RAM: converting a server accelerator into a workstation inference platform.**
 
