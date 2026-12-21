@@ -8,3 +8,7 @@ Versioned, reproducible scripts will cover throughput, structured output, contex
 - [BENCH-004B tool selection](tool-calling/bench_004b.py): sanitized adaptation; requires an isolated 128K server. No tool execution.
 
 Example: `python3 benchmarks/throughput/bench_001.py --out raw-evidence/bench-001-run1`. Create a new output directory per run. Scripts not independently rerun on hardware. Review all output before sharing.
+
+## Planned workload catalog
+
+[PHX-PERF-003](../methodology/PHX-PERF-003-workload-qualification.md) defines CHAT, DOC, JSON, CODE, REASON, CTX, AGENT and PAR fixture IDs. Scripts and reviewed frozen fixtures remain to be authored and executed; do not treat the catalog as an implemented harness.

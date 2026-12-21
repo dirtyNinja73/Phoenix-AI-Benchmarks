@@ -204,3 +204,7 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 ## December 19 — Pascal native Strata and conversation cache
 
 [Full P40 report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-19-strata/README.md) · [CSV](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-19-strata/summary.csv). Ryzen 7 5800X, CUDA12 engine 0.1.84, Compact + native MTP: 29,973 actual input tokens, 42.0 decode tok/s, 6/6 fresh retrieval; 24K first content 81.8295 s cold versus 0.4558 s active and 0.5147 s parked. Cache reuse 99.87%; 6/6 semantic references but 2/6 strict formatting in cache suite (original overall FAIL retained). 13,425 MiB peak VRAM; no production promotion or historical leaderboard change. Balanced staging planned.
+
+## December 21 — Planned workload-aware inference research
+
+[PHX-PERF-003 qualification protocol](methodology/PHX-PERF-003-workload-qualification.md): matched MTP, KV precision, code/editing, actual context, reasoning effort and concurrency with correctness and end-to-end latency gates. RTX 3060 first; RTX 3070 subject to cooling clearance; P40 subject to resource/compatibility gates. Planned only; no new leaderboard results.
