@@ -208,3 +208,7 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 ## December 21 — Planned workload-aware inference research
 
 [PHX-PERF-003 qualification protocol](methodology/PHX-PERF-003-workload-qualification.md): matched MTP, KV precision, code/editing, actual context, reasoning effort and concurrency with correctness and end-to-end latency gates. RTX 3060 first; RTX 3070 subject to cooling clearance; P40 subject to resource/compatibility gates. Planned only; no new leaderboard results.
+
+## December 21 — Cascade-3 specialist research (queued)
+
+[PHX-NEM-001 qualification plan](methodology/PHX-NEM-001-cascade-3-qualification.md): hybrid architecture, estimated KV storage, candidate GGUFs and matched debugging/coding/context/mock-tool evaluation. After PHX-PERF-003; no new results or leaderboard changes.
