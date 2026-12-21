@@ -23,3 +23,5 @@ Results will be organized by vendor, GPU, model and run date. [Tesla P40 / Qwen4
 - [Tesla P40 / Qwen4 Compact native Strata (2026-12-19)](nvidia/tesla-p40/qwen4-35b-a3b/2026-12-19-strata/README.md): 29,973 input, 42.0 decode tok/s, 6/6 long retrieval; 24K cache 99.87% reuse, original strict format gate failed (2/6). Separate from leaderboard.
 
 - [RTX 3060 / Qwen4 matched MTP workloads (2026-12-21)](nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-21-mtp/README.md): 36 measured requests, 24/36 strict passes; all nine JSON responses have correct data inside Markdown fences. Original failures preserved, no promotion.
+
+- [RTX 3060 / Qwen4 structured-output qualification (2026-12-21)](nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-21-json/README.md): 15 measured requests, 12/15 strict, 9/9 schema-constrained; separate canaries 3/3. Bounded initial pass, no deployment.
