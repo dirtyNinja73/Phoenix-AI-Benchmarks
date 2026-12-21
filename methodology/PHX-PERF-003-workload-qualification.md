@@ -1,6 +1,6 @@
 # PHX-PERF-003 — Workload-aware inference qualification
 
-**Status:** Initial isolated execution reported; overall strict gate not met. PHX-JSON-001 next. Research reviewed 2026-12-21. Information current as of 2026 — verification required.
+**Status:** Initial isolated execution reported; overall strict gate not met. PHX-JSON-001 initial screen passed; 001D next. Research reviewed 2026-12-21. Information current as of 2026 — verification required.
 
 ## Purpose
 
@@ -70,4 +70,8 @@ Prior published references: [RTX 3060 native Strata 64K](../results/nvidia/rtx-3
 
 ## December 21 — executed phase reconciliation
 
-The original table above is the planning map, not the actual execution sequence. 003A preflight and candidate staging, 003B smoke, and 003C matched MTP workloads were executed in isolation. [003C report](../results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-21-mtp/README.md): 24/36 strict passes, 0/9 raw JSON, 9/9 diagnostic exact values after removing Markdown fences; original verdict retained. [PHX-JSON-001](PHX-JSON-001-structured-output.md) is next, then 003D expert-cache CPU miss share sweep following review. KV/context, real workload, concurrency and cross-rig experiments remain queued; freeze exact phase mapping before execution. No production promotion or leaderboard change.
+The original table above is the planning map, not the actual execution sequence. 003A preflight and candidate staging, 003B smoke, and 003C matched MTP workloads were executed in isolation. [003C report](../results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-21-mtp/README.md): 24/36 strict passes, 0/9 raw JSON, 9/9 diagnostic exact values after removing Markdown fences; original verdict retained. [PHX-JSON-001](PHX-JSON-001-structured-output.md) was next, then 003D expert-cache CPU miss share sweep following review. KV/context, real workload, concurrency and cross-rig experiments remain queued; freeze exact phase mapping before execution. No production promotion or leaderboard change.
+
+## PHX-JSON-001 initial screen complete
+
+[001C-R1 results](../results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-21-json/README.md): bounded PASS, 9/9 schema-constrained, 3/3 canaries, 12/15 overall. 001D extended JSON/agent mock tests next; then review before 003D CPU miss-share sweep. Earlier phase status is historical. No promotion or leaderboard change.
