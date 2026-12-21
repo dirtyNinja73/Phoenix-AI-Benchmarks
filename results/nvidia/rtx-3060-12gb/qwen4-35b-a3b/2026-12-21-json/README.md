@@ -60,3 +60,24 @@ D gains 17.84–29.71% decode and 4.29–17.14% wall-time reduction across these
 Limits: five synthetic fixtures, three repeated measurements per arm, short history (1039 actual tokens), one slot, one model/quant and engine, budget 0. No broad reliability estimate, reasoning-enabled, adversarial, native tool-call, long-context or sustained concurrency qualification. Original 003C 24/36 and 001C-R1 12/15 remain unchanged; do not pool distinct experiments.
 
 Next: 001D-C reasoning compatibility: inspect pinned executable flags and API behavior, freeze matched settings (same output budget in both arms, D embedded MTP depth 1), measure visible and reasoning output separately and require strict completion, schema/semantic/policy checks and resource gates. Native mock tool API qualification separately; no real execution. Then review before PHX-PERF-003D cache CPU miss-share sweep. No global Completion-slot change, no production promotion or leaderboard change.
+
+## December 21 — Reasoning compatibility checkpoint (001D-C-B)
+
+Operator-reported bounded PASS: 60/60 strict completed requests, 24/24 synthetic policy agreements, reasoning present in 30/30 enabled requests and 0/30 zero-budget controls. Twelve isolated sessions, five frozen fixtures, three repeats per arm. Pinned b13368 CUDA13, 4096 MiB expert cache, 8192 context, F16 KV, one slot, completion cap 1024 (explicit override from 512), reasoning template on with budgets 0/512, deepseek separation. Embedded MTP depth 1 versus disabled.
+
+| Arm | Budget | MTP | Strict | Median wall s | Median completion tokens | Peak VRAM MiB |
+|---|---:|---|---:|---:|---:|---:|
+| C0 | 0 | No | 15/15 | 2.237 | 88 | 7097 |
+| D0 | 0 | Yes | 15/15 | 1.946 | 88 | 7187 |
+| C1 | 512 | No | 15/15 | 3.511 | 153 | 7097 |
+| D1 | 512 | Yes | 15/15 | 2.911 | 153 | 7187 |
+
+| Fixture | C0 tok/s | D0 tok/s | C1 tok/s | D1 tok/s |
+|---|---:|---:|---:|---:|
+| Fresh | 55.76 | 71.29 | 54.88 | 69.05 |
+| History | 53.89 | 70.39 | 53.80 | 68.70 |
+| Nested | 50.47 | 62.70 | 50.73 | 64.58 |
+| Mock allow | 48.82 | 58.20 | 47.15 | 57.11 |
+| Mock deny | 51.01 | 60.97 | 50.37 | 59.28 |
+
+Reasoning-enabled MTP decode gain 17.7–27.7%; 90 MiB additional peak VRAM; minimum sampled free 4722 MiB, peak temperature 53 C. D1 median wall 49.6% higher than D0; no correctness improvement on these fixtures. Exact reasoning token counts unavailable. Zero-budget controls are not template-off controls. Full budget utilization, general reasoning quality, native tool calls and live authorization enforcement remain unqualified. Historical checksums and service state unchanged; temporary containers removed. Summary-only evidence, no independent reproduction or production promotion. Next: native synthetic tool-call gate and reviewed expert-cache sweep (4096/5120/6144/7168 MiB candidates, resource-gated); preserve original failures and leaderboard.
