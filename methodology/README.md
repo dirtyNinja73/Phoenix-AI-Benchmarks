@@ -75,4 +75,6 @@ or leaderboard change. See [Freefall upstream](https://github.com/walidboulanoua
 
 ## Structured-output qualification
 
-[PHX-JSON-001](PHX-JSON-001-structured-output.md) compares prompt-only controls and schema constraints with and without MTP; strict parsing, exact data, completion and resources are independent gates. Planned; no result claimed.
+[PHX-JSON-001](PHX-JSON-001-structured-output.md) compares prompt-only controls and schema constraints with and without MTP; strict parsing, exact data, completion and resources are independent gates. Initial bounded screen passed; extended qualification pending.
+
+[Initial results](../results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-21-json/README.md) preserve failed controls and separate schema compliance from authorized action.
