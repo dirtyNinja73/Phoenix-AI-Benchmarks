@@ -63,7 +63,7 @@ or leaderboard change. See [Freefall upstream](https://github.com/walidboulanoua
 
 ## Workload-aware inference qualification
 
-[PHX-PERF-003](PHX-PERF-003-workload-qualification.md) adds frozen correctness fixtures, speculative acceptance, actual populated context, reasoning vs visible output, per-request and aggregate concurrency, and time to correct completion. Planned protocol; no benchmark or deployment claimed.
+[PHX-PERF-003](PHX-PERF-003-workload-qualification.md) adds frozen correctness fixtures, speculative acceptance, actual populated context, reasoning vs visible output, per-request and aggregate concurrency, and time to correct completion. Initial isolated workload benchmark reported; strict gate not met.
 
 ## Cascade-3 specialist comparison (queued)
 
@@ -72,3 +72,7 @@ or leaderboard change. See [Freefall upstream](https://github.com/walidboulanoua
 ## Acceptance-first agent qualification (queued)
 
 [PHX-QA-001](PHX-QA-001-acceptance-first-qualification.md) adds reviewed acceptance contracts before implementation, protected verifier and hidden fixtures, bounded remediation, mandatory correctness and authorization gates, and time-to-correct-completion. Compare matched review workflows with the same independent evaluator. No benchmark or deployment claimed.
+
+## Structured-output qualification
+
+[PHX-JSON-001](PHX-JSON-001-structured-output.md) compares prompt-only controls and schema constraints with and without MTP; strict parsing, exact data, completion and resources are independent gates. Planned; no result claimed.
