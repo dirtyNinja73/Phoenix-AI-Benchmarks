@@ -223,4 +223,4 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 
 ## December 21 — RTX 3060 structured-output qualification
 
-[PHX-JSON-001 results](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-21-json/README.md): 24/24 validator self-tests, 12/15 strict overall, 9/9 schema-constrained and 3/3 canaries. Embedded MTP 76.652 tok/s median, external 80.869; single fixture, 3 repeats per arm. 001D pending; no production promotion or leaderboard change.
+[PHX-JSON-001 results](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-21-json/README.md): 24/24 validator self-tests, 12/15 strict overall, 9/9 schema-constrained and 3/3 canaries. Embedded MTP 76.652 tok/s median, external 80.869; single fixture, 3 repeats per arm. 001D-A/B extended: 18/18 validator self-tests, 30/30 strict inference, 12/12 mock decisions; embedded MTP +17.84–29.71% decode, +90 MiB peak VRAM. 001D-C reasoning next; no production promotion or leaderboard change.
