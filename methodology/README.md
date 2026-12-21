@@ -60,3 +60,7 @@ decision models, no unexpected network egress, zero injected events in
 guidance/dry-run modes and no sensitive capture. Text-only models cannot
 directly process screenshots. No operational deployment, new hardware result
 or leaderboard change. See [Freefall upstream](https://github.com/walidboulanouar/freefall).
+
+## Workload-aware inference qualification
+
+[PHX-PERF-003](PHX-PERF-003-workload-qualification.md) adds frozen correctness fixtures, speculative acceptance, actual populated context, reasoning vs visible output, per-request and aggregate concurrency, and time to correct completion. Planned protocol; no benchmark or deployment claimed.
