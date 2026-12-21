@@ -205,9 +205,9 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 
 [Full P40 report](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-19-strata/README.md) · [CSV](results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-19-strata/summary.csv). Ryzen 7 5800X, CUDA12 engine 0.1.84, Compact + native MTP: 29,973 actual input tokens, 42.0 decode tok/s, 6/6 fresh retrieval; 24K first content 81.8295 s cold versus 0.4558 s active and 0.5147 s parked. Cache reuse 99.87%; 6/6 semantic references but 2/6 strict formatting in cache suite (original overall FAIL retained). 13,425 MiB peak VRAM; no production promotion or historical leaderboard change. Balanced staging planned.
 
-## December 21 — Planned workload-aware inference research
+## December 21 — Workload-aware inference research (in progress)
 
-[PHX-PERF-003 qualification protocol](methodology/PHX-PERF-003-workload-qualification.md): matched MTP, KV precision, code/editing, actual context, reasoning effort and concurrency with correctness and end-to-end latency gates. RTX 3060 first; RTX 3070 subject to cooling clearance; P40 subject to resource/compatibility gates. Planned only; no new leaderboard results.
+[PHX-PERF-003 qualification protocol](methodology/PHX-PERF-003-workload-qualification.md): matched MTP, KV precision, code/editing, actual context, reasoning effort and concurrency with correctness and end-to-end latency gates. RTX 3060 first; RTX 3070 subject to cooling clearance; P40 subject to resource/compatibility gates. Initial isolated execution reported; see latest checkpoint below. No new leaderboard results.
 
 ## December 21 — Cascade-3 specialist research (queued)
 
@@ -216,3 +216,7 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 ## December 21 — Acceptance-first agent research (queued)
 
 [PHX-QA-001 qualification protocol](methodology/PHX-QA-001-acceptance-first-qualification.md): compare no preliminary review, end review and reviewed frozen acceptance tests using matched synthetic tasks, independent holdouts, correctness and full time-to-completion. Proposed methodology only; no new results or leaderboard changes.
+
+## December 21 — RTX 3060 MTP workloads and structured-output RCA
+
+[PHX-PERF-003C report](results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-21-mtp/README.md) · [PHX-JSON-001 protocol](methodology/PHX-JSON-001-structured-output.md). 36 measured requests, 24/36 strict passes; identical fenced JSON 0/9 raw parse, 9/9 diagnostic exact data. B1 native 68.910 tok/s, B2 70.152; short-fixture medians only. No production promotion or historical leaderboard change.
