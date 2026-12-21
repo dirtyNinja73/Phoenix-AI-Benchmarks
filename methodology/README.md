@@ -68,3 +68,7 @@ or leaderboard change. See [Freefall upstream](https://github.com/walidboulanoua
 ## Cascade-3 specialist comparison (queued)
 
 [PHX-NEM-001](PHX-NEM-001-cascade-3-qualification.md) reuses frozen PHX-PERF-003 workloads with additional synthetic troubleshooting and repair fixtures. Verify actual populated context, total memory, reasoning and correct completion. No deployment or benchmark result.
+
+## Acceptance-first agent qualification (queued)
+
+[PHX-QA-001](PHX-QA-001-acceptance-first-qualification.md) adds reviewed acceptance contracts before implementation, protected verifier and hidden fixtures, bounded remediation, mandatory correctness and authorization gates, and time-to-correct-completion. Compare matched review workflows with the same independent evaluator. No benchmark or deployment claimed.
