@@ -12,3 +12,7 @@ Example: `python3 benchmarks/throughput/bench_001.py --out raw-evidence/bench-00
 ## Planned workload catalog
 
 [PHX-PERF-003](../methodology/PHX-PERF-003-workload-qualification.md) defines CHAT, DOC, JSON, CODE, REASON, CTX, AGENT and PAR fixture IDs. Scripts and reviewed frozen fixtures remain to be authored and executed; do not treat the catalog as an implemented harness.
+
+## Queued Cascade-3 workloads
+
+[PHX-NEM-001](../methodology/PHX-NEM-001-cascade-3-qualification.md) proposes additional repair and log-analysis fixtures after PHX-PERF-003; fixture implementations and execution are pending.
