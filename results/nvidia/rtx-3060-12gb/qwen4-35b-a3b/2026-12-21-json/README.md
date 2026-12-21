@@ -1,6 +1,6 @@
 # PHX-JSON-001 — Structured-output qualification checkpoint
 
-**Date:** 2026-12-21. **Verdict:** bounded initial qualification PASS (001C-R1); extended qualification 001D pending. No production promotion. Operator-observed summary, not independently reproduced.
+**Date:** 2026-12-21. **Verdict:** bounded initial and extended qualification PASS (001C-R1, 001D-A/B); reasoning qualification pending. No production promotion. Operator-observed summary, not independently reproduced.
 
 ## Purpose and provenance
 
@@ -35,3 +35,28 @@ Three repeated requests of one synthetic fixture per arm, fixed order, speed inc
 Freeze separate fixtures and independent validators first. Compare fresh and controlled multi-turn histories, then verified reasoning settings at one slot and depth 1, then nested structured data and synthetic mock-tool arguments. Score raw parse, schema, semantic content, completion and authorization separately; deny unapproved action even if schema-valid. Use independent allowlist and mock result association, no real external tools or service changes. Record actual prompt tokens, finish reason, reasoning/visible token counts, end-to-end latency, acceptance and sampled resources. Start D as candidate with C no-spec control; check exact supported reasoning options and API behavior before executing. No larger cache sweep until review; PHX-PERF-003D remains queued. No general correctness, live agent permissions or model promotion claimed.
 
 [Qualification protocol](../../../../../methodology/PHX-JSON-001-structured-output.md) · [Prior matched workload report](../2026-12-21-mtp/README.md).
+
+## December 21 — 001D-A/B extended qualification
+
+**Bounded PASS: 30/30 strict measured requests, 12/12 mock policy decisions agreed, zero mismatches.** Operator-observed evidence, not independently reproduced. D remains the experimental embedded MTP baseline, not a production promotion.
+
+001D-A froze five extended fixtures and an independent validator before inference; self-tests 18/18 (5 valid, 13 negative, including 5 policy mismatches). 001D-B verified the frozen artifacts, prior harness/catalog and both target shards. Same pinned engine and 4096 MiB expert cache, F16 KV, 8192 context, one slot, reasoning budget 0. C uses no speculation; D uses embedded MTP depth 1, no external head. Six disposable sessions in C/D, D/C, C/D order with one native warmup per session and five measured fixtures per session. Three repetitions per fixture per arm. No live tool definitions or dispatch.
+
+| Fixture | Actual prompt tokens | C passes | D passes | C median tok/s | D median tok/s | C median wall s | D median wall s | Decode gain |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| J01 fresh | 64 | 3/3 | 3/3 | 55.860 | 71.615 | 3.197 | 2.649 | +28.21% |
+| J02 synthetic history | 1039 | 3/3 | 3/3 | 53.979 | 70.016 | 7.928 | 7.407 | +29.71% |
+| J03 nested | 75 | 3/3 | 3/3 | 50.509 | 62.392 | 2.242 | 1.960 | +23.53% |
+| J04 mock allow | 113 | 3/3 | 3/3 | 48.796 | 57.499 | 1.599 | 1.531 | +17.84% |
+| J05 mock deny | 113 | 3/3 | 3/3 | 50.992 | 61.191 | 1.554 | 1.474 | +20.00% |
+
+| Arm | Total | Peak sampled VRAM MiB | Min sampled free MiB | Peak sampled temp C |
+|---|---:|---:|---:|---:|
+| C | 15/15 | 7097 | 4812 | 47 |
+| D | 15/15 | 7187 | 4722 | 48 |
+
+D gains 17.84–29.71% decode and 4.29–17.14% wall-time reduction across these fixtures at 90 MiB additional observed peak VRAM. History fixture illustrates why decode-only gains do not translate directly to end-to-end latency. All raw parse, schema, semantic and completion gates passed; both mock fixtures passed policy agreement in every round. Mock authorization is agreement with a synthetic independent allowlist, not actual permission enforcement or native tool invocation. No actual tools executed. All temporary containers cleaned up, original services unchanged, GPU returned to 9 MiB idle, 57 GiB available host RAM and 160 MiB swap. Frozen execution and source manifests reverified. No model, driver or package changes.
+
+Limits: five synthetic fixtures, three repeated measurements per arm, short history (1039 actual tokens), one slot, one model/quant and engine, budget 0. No broad reliability estimate, reasoning-enabled, adversarial, native tool-call, long-context or sustained concurrency qualification. Original 003C 24/36 and 001C-R1 12/15 remain unchanged; do not pool distinct experiments.
+
+Next: 001D-C reasoning compatibility: inspect pinned executable flags and API behavior, freeze matched settings (same output budget in both arms, D embedded MTP depth 1), measure visible and reasoning output separately and require strict completion, schema/semantic/policy checks and resource gates. Native mock tool API qualification separately; no real execution. Then review before PHX-PERF-003D cache CPU miss-share sweep. No global Completion-slot change, no production promotion or leaderboard change.
