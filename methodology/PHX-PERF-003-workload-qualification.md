@@ -63,3 +63,7 @@ Before any test, freeze a reviewed per-rig free-VRAM, RAM/swap, temperature and 
 - [Lucebox Fast report](https://www.lucebox.com/blog/luceqwen4-fast) and [GGUF model](https://huggingface.co/Lucebox/LuceQwen4-35B-Fast-GGUF)
 
 Prior published references: [RTX 3060 native Strata 64K](../results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-19-strata/README.md), [P40 MTP](../results/nvidia/tesla-p40/qwen4-35b-a3b/2026-12-09-mtp/README.md). The 3060 Strata result was 56.9 decode tok/s at 58,095 actual input tokens, 59.8 median short-prompt decode at 64K allocation; these are distinct conditions. P40 MTP prior coding exact-equivalence and absolute correctness gates failed. Neither historical result predicts new arm performance.
+
+## Queued model comparison
+
+[PHX-NEM-001](PHX-NEM-001-cascade-3-qualification.md) is a separate model qualification after this program. Reuse frozen workloads, protect the Qwen reference and report distinct quantization/runtime arms. No new performance claims.
