@@ -1,6 +1,6 @@
 # PHX-JSON-001 — Strict structured-output qualification
 
-**Status:** planned; no qualification results yet. Research reviewed 2026-12-21. Information current as of 2026 — verification required.
+**Status:** bounded initial qualification PASS (001C-R1); extended 001D pending. Research reviewed 2026-12-21. Information current as of 2026 — verification required.
 
 ## Why this matters
 
@@ -62,6 +62,11 @@ For the chat API, test response_format type json_schema with json_schema.schema 
 - [ ] After initial screen, qualify reasoning settings, longer conversation history and independent synthetic mock-tool arguments (including denied calls and result association). Schema validity is not permission to execute tools.
 - [ ] Human review before resuming PHX-PERF-003 cache tuning; no agent authority, production routing or model promotion granted.
 
-See PHX-QA-001 for acceptance-first rules. This plan is a pending experiment, not proof of a fix.
+See PHX-QA-001 for acceptance-first rules. The initial experiment is reported below; the extended qualification remains pending.
 
 [Prior workload report](../results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-21-mtp/README.md) · [Acceptance-first protocol](PHX-QA-001-acceptance-first-qualification.md).
+
+## December 21 — Initial qualification checkpoint
+
+001A verified previous evidence, engine and model integrity; 001B validator self-tests 24/24. Initial 001C stopped on a shell copy error before inference; corrected 001C-R1 completed 15 measured requests, 12/15 strict overall, C–E 9/9 strict and 3/3 separate schema canaries. A 0/3 remains an expected failing control; B 3/3. D 76.652 tok/s median and 2.493 s wall, E 80.869 and 2.357 s; D selected for further experimental qualification because E uses 1384 MiB additional sampled peak VRAM. Three repetitions of one fixture, fixed order, not general reliability. 001D extended controlled conversation history, verified reasoning settings, nested JSON and mock-tool arguments/authorization is next, following frozen fixture/validator review. No live tool execution, production promotion or new authority.
+[Initial results](../results/nvidia/rtx-3060-12gb/qwen4-35b-a3b/2026-12-21-json/README.md).
