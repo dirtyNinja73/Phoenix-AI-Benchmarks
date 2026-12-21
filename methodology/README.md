@@ -64,3 +64,7 @@ or leaderboard change. See [Freefall upstream](https://github.com/walidboulanoua
 ## Workload-aware inference qualification
 
 [PHX-PERF-003](PHX-PERF-003-workload-qualification.md) adds frozen correctness fixtures, speculative acceptance, actual populated context, reasoning vs visible output, per-request and aggregate concurrency, and time to correct completion. Planned protocol; no benchmark or deployment claimed.
+
+## Cascade-3 specialist comparison (queued)
+
+[PHX-NEM-001](PHX-NEM-001-cascade-3-qualification.md) reuses frozen PHX-PERF-003 workloads with additional synthetic troubleshooting and repair fixtures. Verify actual populated context, total memory, reasoning and correct completion. No deployment or benchmark result.
