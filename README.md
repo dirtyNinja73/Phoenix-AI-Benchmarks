@@ -212,3 +212,7 @@ We will compare the P40's Ryzen 7 5700X to the planned 5800X, and the RTX 3070's
 ## December 21 — Cascade-3 specialist research (queued)
 
 [PHX-NEM-001 qualification plan](methodology/PHX-NEM-001-cascade-3-qualification.md): hybrid architecture, estimated KV storage, candidate GGUFs and matched debugging/coding/context/mock-tool evaluation. After PHX-PERF-003; no new results or leaderboard changes.
+
+## December 21 — Acceptance-first agent research (queued)
+
+[PHX-QA-001 qualification protocol](methodology/PHX-QA-001-acceptance-first-qualification.md): compare no preliminary review, end review and reviewed frozen acceptance tests using matched synthetic tasks, independent holdouts, correctness and full time-to-completion. Proposed methodology only; no new results or leaderboard changes.
