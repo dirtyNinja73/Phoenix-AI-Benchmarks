@@ -79,3 +79,17 @@ The original table above is the planning map, not the actual execution sequence.
 ## December 21 — Extended checkpoint
 
 001D-A extended independent validator 18/18 self-tests; 001D-B 30/30 strict measured requests (C and D 15/15 each), including fresh, synthetic history (1039 actual input tokens), nested JSON and 12/12 mock policy decisions. D embedded MTP depth 1 gained 17.84–29.71% median decode across five matched fixtures with 90 MiB more sampled peak VRAM (7187 MiB; 4722 MiB minimum free). Six isolated sessions, three repeats per fixture/arm, reasoning budget 0. No actual tools executed; mock agreement does not establish authorization enforcement. Prior failures preserved. Next 001D-C reasoning compatibility after pinned help/API check, then separate native mock tool-call qualification and review before 003D. Not a production promotion.
+
+
+## 2026-12-21: PHX-PERF-003D-B/C expert-cache qualification
+
+RTX 3060 12 GB, Qwen4-35B-A3B UD Q3_K_XL, pinned llama.cpp b13368 CUDA 13 engine, embedded MTP depth 1, CPU MoE, CPU cache sharing 0, 8192 configured context, F16 KV, zero reasoning budget. Only expert-cache capacity varied. B: ascending ladder, one request per fixture per arm, 20/20 strict. C: balanced four rounds, 16 isolated sessions and 80/80 strict, four repeats per fixture per arm. Operator-reported evidence manifest verification and exit 0; no actual tools or production promotion.
+
+| Cache MiB | B mean decode t/s | C mean fixture median decode t/s | C mean fixture median prefill t/s | C sum fixture median wall s | Peak VRAM MiB | Min free MiB |
+|---:|---:|---:|---:|---:|---:|---:|
+|4096|64.55|64.747|167.795|14.933|7187|4722|
+|5120|70.52|70.508|183.238|13.697|8209|3700|
+|6144|75.19|75.232|198.407|12.764|9233|2676|
+|7168|78.69|78.638|214.332|12.055|10257|1652|
+
+C execution order E0/E1/E3/E2; E1/E2/E0/E3; E2/E3/E1/E0; E3/E0/E2/E1. All candidates 20/20 strict, zero reasoning output, 1084/1100 draft tokens accepted (98.55%) each, peak temperature <=53 C. E3 vs E0 +21.45% decode, +27.73% prefill, 19.27% lower combined median wall; E2 +16.19% decode and retains 1024 MiB more free memory than E3. E3 history median 85.879 t/s (not aggregate). Per-fixture decode CV at most 1.11%. B/C aggregate difference <0.31%. Mock policy agreement 32/32 in C is not live authorization. Actual prompts <=1039 tokens; no cache-hit telemetry, long-context or expanded-cache reasoning qualification. Sampled memory is not instantaneous peak guarantee. No automatic winner selection. Candidate profiles: CONTEXT 4096, BALANCED 6144, PERFORMANCE 7168 MiB. Avoid 8192 MiB cache under current 1024 MiB reserve. Next: 003D-D expanded correctness/reasoning, 003D-E CPU cache-miss sharing, 003D-F reconciliation; native tool-call qualification remains pending.
